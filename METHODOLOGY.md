@@ -57,12 +57,12 @@ The script is `app/scripts/find-emails.mjs`. It ran on all 101 founders, and the
 
 | Approach | How | Cost / 1,000 founders |
 |---|---|---|
-| **DIY (what I built)** | Patterns + DNS MX (free) + SMTP RCPT probe from a small VPS with port 25 open (~$5/month; Hetzner-type boxes allow it on request) | **≈ $0–5**. In practice 20–30% of domains are catch-all or tarpit (Microsoft 365, security gateways) and stay unverifiable |
-| Verifier API only | Generate patterns yourself, verify the top candidate with NeverBounce / ZeroBounce (~$8 per 1,000 checks at entry tier, ~$3.5–5 at volume) | ≈ $8–20 (often 1–2 checks per founder) |
+| **DIY (what I built)** | Patterns + DNS MX (free) + SMTP RCPT probe from a small VPS with port 25 open (about $5/month; Hetzner-type boxes allow it on request) | **≈ $0–5**. In practice 20–30% of domains are catch-all or tarpit (Microsoft 365, security gateways) and stay unverifiable |
+| Verifier API only | Generate patterns yourself, verify the top candidate with NeverBounce / ZeroBounce (about $8 per 1,000 checks at entry tier, about $3.5–5 at volume) | ≈ $8–20 (often 1–2 checks per founder) |
 | Finder + verifier SaaS | Hunter Starter $49/month for ~2,000 credits (domain search + verify) | ≈ $25–50 |
 | **Recommended hybrid** | DIY first, then pay a verifier only for catch-all and unknown results (~30%) | **≈ $3–5 per 1,000** |
 
-Prices are from public pricing pages and 2026 comparisons (NeverBounce ~$0.008 per check at small volume; ZeroBounce $39 for 2,000 credits; Hunter Starter $49/month).
+Prices are from public pricing pages and 2026 comparisons (NeverBounce about $0.008 per check at small volume; ZeroBounce $39 for 2,000 credits; Hunter Starter $49/month).
 
 ## Matching and personalisation
 
@@ -134,7 +134,7 @@ Offline: scripts/find-emails.mjs (patterns → DNS MX → optional SMTP RCPT) �
 - Email finding and verification: DNS and SMTP are free; I ran it on the full sample of 101 founders at $0.
 
 **At scale (say 10,000 users × 50 emails/month = 500k drafts/month):**
-- LLM: self-hosting an open model (Qwen2.5-7B / Llama-3.1-8B) on one rented GPU (~$0.5–1/hour, ~$400–700/month) handles that comfortably, since each draft is ~250 output tokens. That is about **$0.001 per email**. A batching server (vLLM) increases throughput further.
+- LLM: self-hosting an open model (Qwen2.5-7B / Llama-3.1-8B) on one rented GPU (about $0.5–1/hour, about $400–700/month) handles that comfortably, since each draft is ~250 output tokens. That is about **$0.001 per email**. A batching server (vLLM) increases throughput further.
 - Data: about $3–5 per 1,000 founders for email verification (hybrid method), refreshed quarterly. 10,000 founders cost about $50 per refresh.
 - Sending: users send from their own Gmail or Outlook via OAuth, so deliverability and cost stay with their mailbox. I would not run a shared sending domain for cold outreach.
 - Infra: Postgres plus a small app tier, about $50–100/month.
