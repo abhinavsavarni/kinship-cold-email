@@ -1,9 +1,9 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Search, Sparkles } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { PageHeader, ReasonChip, Initials, Empty } from "@/components/ui";
+import { PageHeader, ReasonChip, Initials, Empty, isStrong } from "@/components/ui";
 import { PersonDrawer } from "@/components/PersonDrawer";
 import { useDrafter } from "@/lib/useDrafter";
 
@@ -19,6 +19,8 @@ export default function PeoplePage() {
   const [open, setOpen] = useState<string | null>(null);
   const [onlyMatches, setOnlyMatches] = useState(true);
 
+  useEffect(() => { const o = new URLSearchParams(window.location.search).get("open"); if (o) setOpen(o); }, []);
+
   const sectors = useMemo(() => [...new Set(ranked.flatMap((r) => r.person.startup.sectors))].sort(), [ranked]);
   const cities = useMemo(() => [...new Set(ranked.map((r) => r.person.startup.city))].sort(), [ranked]);
   const rows = ranked
@@ -29,7 +31,9 @@ export default function PeoplePage() {
     .filter((r) => !q || `${r.person.name} ${r.person.startup.name} ${r.person.startup.sectors.join(" ")}`.toLowerCase().includes(q.toLowerCase()));
 
   const toggle = (id: string) => setSelected(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
-  const openRp = rows.find((r) => r.person.id === open) ?? ranked.find((r) => r.person.id === open);
+  const openRp = ranked.find((r) => r.person.id === open);
+  const matchCount = ranked.filter((r) => r.score > WEIGHTS_CITY).length;
+  const strongCount = ranked.filter((r) => r.reasons.some(isStrong)).length;
 
   async function generate(ids: string[]) {
     await draftMany(ids);
@@ -37,20 +41,21 @@ export default function PeoplePage() {
     router.push(`/messages?person=${encodeURIComponent(ids[0])}`);
   }
 
-  if (!ranked.length) return <Empty title="Ranking founders for you…"><Loader2 className="mx-auto animate-spin" /></Empty>;
+  if (!ranked.length) return <Empty title="Ranking founders for you"><Loader2 className="mx-auto animate-spin" /></Empty>;
 
   return (
     <div>
-      <PageHeader title="People" sub={`${ranked.filter((r) => r.score > WEIGHTS_CITY).length} founders with something in common with you, from ${new Set(ranked.map((r) => r.person.startup.id)).size} Indian startups`}>
+      <PageHeader title={`${matchCount} founders share something with you.`}
+        sub={<>{strongCount} of them went to your college or worked where you did, which counts most. A shared sector, skill or city counts less. Founders come from {new Set(ranked.map((r) => r.person.startup.id)).size} Indian startups, and every fact is sourced.</>}>
         <button className="btn-primary" disabled={!selected.length || !!progress} onClick={() => generate(selected)}>
-          {progress ? <><Loader2 size={15} className="animate-spin" /> Drafting {progress.done}/{progress.total}</> : <><Sparkles size={15} /> Generate emails{selected.length ? ` (${selected.length})` : ""}</>}
+          {progress ? <><Loader2 size={15} className="animate-spin" /> Drafting {progress.done} of {progress.total}</> : <>Draft emails{selected.length ? ` (${selected.length})` : ""}</>}
         </button>
       </PageHeader>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="relative w-full sm:w-64">
-          <Search size={15} className="absolute left-3 top-2.5 text-muted" />
-          <input className="input pl-9" placeholder="Search people, startups, sectors" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="relative w-full sm:w-72">
+          <Search size={15} className="absolute left-3 top-2.5 text-muted" aria-hidden />
+          <input className="input pl-9" placeholder="Search founders, startups, sectors" aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <select className="input w-auto" value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Sector">
           <option value="">All sectors</option>{sectors.map((s) => <option key={s}>{s}</option>)}
@@ -58,39 +63,49 @@ export default function PeoplePage() {
         <select className="input w-auto" value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
           <option value="">All cities</option>{cities.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <label className="flex items-center gap-1.5 text-sm text-muted"><input type="checkbox" checked={onlyMatches} onChange={(e) => setOnlyMatches(e.target.checked)} /> Only people with a connection</label>
-        <button className="btn-ghost ml-auto" onClick={() => setSelected(rows.slice(0, 10).map((r) => r.person.id))}>Select top 10</button>
+        <label className="ml-1 flex items-center gap-2 text-sm text-muted"><input type="checkbox" className="accent-[var(--accent)]" checked={onlyMatches} onChange={(e) => setOnlyMatches(e.target.checked)} /> Hide founders with only a city in common</label>
+        <button className="btn-quiet ml-auto" onClick={() => setSelected(rows.slice(0, 10).map((r) => r.person.id))}>Select the top 10</button>
       </div>
 
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[860px] text-sm">
-          <thead className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+        <table className="w-full min-w-[820px] text-sm">
+          <thead className="border-b border-line text-left text-xs text-muted">
             <tr>
-              <th className="w-10 px-4 py-3"><input type="checkbox" aria-label="Select all" checked={rows.length > 0 && rows.every((r) => selected.includes(r.person.id))}
+              <th className="w-10 py-3 pl-4 font-normal"><input type="checkbox" className="accent-[var(--accent)]" aria-label="Select all shown" checked={rows.length > 0 && rows.every((r) => selected.includes(r.person.id))}
                 onChange={(e) => setSelected(e.target.checked ? rows.map((r) => r.person.id) : [])} /></th>
-              <th className="px-2 py-3">#</th><th className="px-2 py-3">Person</th><th className="px-2 py-3">Startup</th>
-              <th className="px-2 py-3">Connection</th><th className="px-2 py-3">Why they&apos;re relevant</th><th className="px-4 py-3 text-right">Status</th>
+              <th className="w-10 px-2 py-3 font-normal">Rank</th>
+              <th className="px-2 py-3 font-normal">Founder</th>
+              <th className="px-2 py-3 font-normal">What you share</th>
+              <th className="px-4 py-3 text-right font-normal">Status</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => {
               const p = r.person;
               const st = pipeline[p.id]?.stage;
+              const lead = r.reasons.find(isStrong) ?? r.reasons[0];
+              const rest = r.reasons.filter((x) => x !== lead);
+              const sel = selected.includes(p.id);
               return (
-                <tr key={p.id} onClick={() => setOpen(p.id)} className="cursor-pointer border-b border-line last:border-0 hover:bg-bg/70">
-                  <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.name}`} checked={selected.includes(p.id)} onChange={() => toggle(p.id)} /></td>
-                  <td className="px-2 py-3 text-muted">{r.rank}</td>
-                  <td className="px-2 py-3"><div className="flex items-center gap-2.5"><Initials name={p.name} size={30} /><div><div className="font-medium">{p.name}</div><div className="text-xs text-muted">{p.role}</div></div></div></td>
-                  <td className="px-2 py-3"><div className="font-medium">{p.startup.name}</div><div className="text-xs text-muted">{p.startup.city} · {p.startup.sectors[0]}</div></td>
-                  <td className="px-2 py-3"><div className="flex flex-wrap gap-1">{r.reasons.slice(0, 2).map((x) => <ReasonChip key={x.kind + x.label} r={x} />)}{r.reasons.length > 2 && <span className="text-xs text-muted">+{r.reasons.length - 2}</span>}</div></td>
-                  <td className="max-w-xs px-2 py-3 text-xs text-ink/80">{r.reasons[0]?.detail ?? "—"}</td>
-                  <td className="px-4 py-3 text-right">{st ? <span className="chip">{st}</span> : <span className="text-xs text-muted">—</span>}</td>
+                <tr key={p.id} onClick={() => setOpen(p.id)} className={`cursor-pointer border-b border-line align-top last:border-0 ${sel ? "bg-accent-soft/50" : "hover:bg-bg/60"}`}>
+                  <td className="py-4 pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" className="accent-[var(--accent)]" aria-label={`Select ${p.name}`} checked={sel} onChange={() => toggle(p.id)} /></td>
+                  <td className="px-2 py-4 font-serif text-base text-muted">{r.rank}</td>
+                  <td className="px-2 py-4">
+                    <div className="flex items-center gap-3"><Initials name={p.name} size={34} />
+                      <div><div className="font-medium text-ink">{p.name}</div><div className="text-xs text-muted">{p.role}, {p.startup.name} <span className="text-muted/80">({p.startup.city})</span></div></div>
+                    </div>
+                  </td>
+                  <td className="px-2 py-4">
+                    <div className={lead && isStrong(lead) ? "text-ink" : "text-muted"}>{lead?.detail ?? "Nothing specific"}</div>
+                    {rest.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{rest.slice(0, 3).map((x) => <ReasonChip key={x.kind + x.label} r={x} />)}{rest.length > 3 && <span className="text-xs text-muted">and {rest.length - 3} more</span>}</div>}
+                  </td>
+                  <td className="px-4 py-4 text-right text-xs">{st ? <span className="chip">{st}</span> : <span className="text-muted">Not contacted</span>}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
-        {!rows.length && <p className="p-8 text-center text-sm text-muted">No one matches these filters.</p>}
+        {!rows.length && <p className="p-10 text-center text-sm text-muted">No founders match these filters. Clear the search or pick another sector.</p>}
       </div>
 
       {openRp && <PersonDrawer rp={openRp} rank={ranked.findIndex((x) => x.person.id === open) + 1} onClose={() => setOpen(null)} onDraft={() => generate([openRp.person.id])} />}

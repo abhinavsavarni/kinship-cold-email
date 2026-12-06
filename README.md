@@ -48,6 +48,9 @@ node scripts/find-emails.mjs --smtp   # + SMTP RCPT probe, needs outbound port 2
 ## Stack
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · unpdf · nodemailer · Ollama + Qwen2.5-3B · Node `dns`/`net`. User data stays in the browser (localStorage + IndexedDB); there is no server database.
 
+## Design
+I took principles from Proofr's own site, not its look: claims backed by facts, hierarchy carried by type, one accent used only for the main action, and one memorable element. In Kinship that element is the draft, shown as a letter with the facts it relies on written in the margin. The reasoning and the tokens are in [notes/design-direction.md](notes/design-direction.md).
+
 ## Project layout
 ```
 app/

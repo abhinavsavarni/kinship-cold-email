@@ -3,53 +3,56 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import type { EmailInfo, MatchReason } from "@/lib/types";
 
-export function PageHeader({ title, sub, children }: { title: string; sub?: string; children?: React.ReactNode }) {
+/** Page headline: a sentence that says where you stand, set in the serif. */
+export function PageHeader({ title, sub, children }: { title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+      <div className="max-w-3xl">
+        <h1 className="display">{title}</h1>
+        {sub && <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-muted">{sub}</p>}
       </div>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>
   );
 }
 
-const KIND_STYLE: Record<MatchReason["kind"], string> = {
-  school: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  school_family: "bg-indigo-50/60 text-indigo-600 border-indigo-100",
-  company: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  alumni: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  sector: "bg-amber-50 text-amber-800 border-amber-200",
-  skill: "bg-sky-50 text-sky-700 border-sky-200",
-  city: "bg-stone-100 text-stone-700 border-stone-200",
-};
+/** Shared roots (school, company) are the real connections; sector, skill and city are context. */
+export const STRONG: MatchReason["kind"][] = ["school", "company", "alumni"];
+export const isStrong = (r: MatchReason) => STRONG.includes(r.kind);
 
 export function ReasonChip({ r }: { r: MatchReason }) {
-  return <span title={r.detail} className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${KIND_STYLE[r.kind]}`}>{r.label}</span>;
-}
-
-export function Initials({ name, size = 36 }: { name: string; size?: number }) {
-  const i = name.split(" ").map((w) => w[0]).slice(0, 2).join("");
-  const hue = [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
   return (
-    <span style={{ width: size, height: size, background: `hsl(${hue} 60% 92%)`, color: `hsl(${hue} 45% 32%)`, fontSize: size * 0.38 }}
-      className="grid shrink-0 place-items-center rounded-full font-semibold">{i}</span>
-  );
-}
-
-export function EmailBadge({ info }: { info: EmailInfo | null }) {
-  if (!info) return <span className="text-xs text-muted">no email</span>;
-  const b = info.best;
-  const color = b.status === "valid" ? "text-good" : b.confidence >= 0.5 ? "text-ink" : "text-warn";
-  return (
-    <span className={`font-mono text-xs ${color}`} title={`${b.status}, ${Math.round(b.confidence * 100)}% pattern confidence, MX: ${info.mxProvider}`}>
-      {b.email} <span className="text-muted">· {Math.round(b.confidence * 100)}%</span>
+    <span title={r.detail}
+      className={`inline-flex items-center rounded-[4px] px-1.5 py-0.5 text-xs ${isStrong(r) ? "bg-accent-soft font-medium text-accent" : "bg-wash text-muted"}`}>
+      {r.label}
     </span>
   );
 }
 
-export function TagInput({ value, onChange, placeholder }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string }) {
+export function Initials({ name, size = 36 }: { name: string; size?: number }) {
+  const i = name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+  return (
+    <span style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden
+      className="grid shrink-0 place-items-center rounded-full border border-line bg-panel font-serif text-ink">{i}</span>
+  );
+}
+
+export function confidenceWords(c: number) {
+  return c >= 0.5 ? "likely" : c >= 0.15 ? "possible" : "a long shot";
+}
+
+export function EmailBadge({ info }: { info: EmailInfo | null }) {
+  if (!info) return <span className="text-xs text-muted">No email found</span>;
+  const b = info.best;
+  return (
+    <span className="text-xs" title={`${b.status}, ${Math.round(b.confidence * 100)}% pattern confidence, mail on ${info.mxProvider}`}>
+      <span className="text-ink">{b.email}</span>{" "}
+      <span className={b.status === "valid" ? "text-good" : "text-muted"}>({b.status === "valid" ? "verified" : `${Math.round(b.confidence * 100)}%, ${confidenceWords(b.confidence)}`})</span>
+    </span>
+  );
+}
+
+export function TagInput({ value, onChange, placeholder, id }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string; id?: string }) {
   const [draft, setDraft] = useState("");
   const add = () => {
     const v = draft.trim();
@@ -57,26 +60,26 @@ export function TagInput({ value, onChange, placeholder }: { value: string[]; on
     setDraft("");
   };
   return (
-    <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-lg border border-line bg-panel px-2 py-1.5 focus-within:border-accent">
+    <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-line bg-panel px-2 py-1.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
       {value.map((v) => (
         <span key={v} className="chip">
           {v}
           <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(value.filter((x) => x !== v))} className="text-muted hover:text-ink"><X size={12} /></button>
         </span>
       ))}
-      <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={value.length ? "" : placeholder}
+      <input id={id} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={value.length ? "Add another" : placeholder}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(); } if (e.key === "Backspace" && !draft && value.length) onChange(value.slice(0, -1)); }}
-        onBlur={add} className="min-w-24 flex-1 bg-transparent px-1 text-sm outline-none" />
+        onBlur={add} className="min-w-24 flex-1 bg-transparent px-1 text-sm outline-none placeholder:text-muted/70" />
     </div>
   );
 }
 
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="card grid place-items-center px-6 py-16 text-center">
-      <div>
-        <p className="font-medium">{title}</p>
-        <div className="mt-2 text-sm text-muted">{children}</div>
+    <div className="grid place-items-center border-y border-line px-6 py-20 text-center">
+      <div className="max-w-md">
+        <p className="title">{title}</p>
+        <div className="mt-3 text-sm leading-relaxed text-muted">{children}</div>
       </div>
     </div>
   );

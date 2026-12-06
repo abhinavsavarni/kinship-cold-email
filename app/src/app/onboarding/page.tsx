@@ -1,12 +1,15 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowRight, FileText, Loader2, Sparkles, Upload, Check } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { emptyProfile, useStore } from "@/lib/store";
 import { TagInput } from "@/components/ui";
 import type { Profile } from "@/lib/types";
+import { startups } from "@/lib/clientData";
 
 type Step = 0 | 1 | 2;
+const STEPS = ["Your CV", "A few questions", "Check the facts"];
+const FOUNDERS = startups.reduce((n, s) => n + s.founders.length, 0);
 
 export default function Onboarding() {
   const router = useRouter();
@@ -37,7 +40,7 @@ export default function Onboarding() {
       setUsedLlm(j.usedLlm);
       setStep(1);
     } catch (e) {
-      setErr((e as Error).message);
+      setErr(`${(e as Error).message}. Try another PDF, or paste the text instead.`);
     } finally { setBusy(false); }
   }
 
@@ -53,135 +56,145 @@ export default function Onboarding() {
   }
 
   const facts: [string, string[]][] = [
-    ["Education", p.education], ["Experience", p.companies], ["Skills", p.skills], ["Interests", p.interests], ["Cities", p.cities],
+    ["Studied at", p.education], ["Worked at", p.companies], ["Skills", p.skills], ["Cares about", p.interests], ["Cities", p.cities],
   ];
+  const hasFacts = p.education.length > 0 || p.companies.length > 0;
 
   return (
-    <div className="min-h-screen bg-bg">
-      <header className="flex items-center gap-2 px-6 py-5 text-lg font-semibold tracking-tight">
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-white"><Sparkles size={15} /></span> Kinship
-        <span className="ml-3 hidden text-sm font-normal text-muted sm:inline">Warm cold emails to Indian startup founders</span>
+    <div className="min-h-screen">
+      <header className="mx-auto flex h-14 max-w-[1240px] items-center px-4 md:px-8">
+        <span className="font-serif text-[1.45rem] leading-none">Kinship</span>
       </header>
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 lg:grid-cols-[1fr_340px]">
-        <section className="card p-6 md:p-10">
-          <ol className="mb-8 flex gap-2 text-xs">
-            {["Your CV", "A few questions", "Check the facts"].map((s, i) => (
-              <li key={s} className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 ${i === step ? "bg-accent-soft font-medium text-accent" : i < step ? "text-good" : "text-muted"}`}>
-                {i < step ? <Check size={12} /> : <span>{i + 1}</span>} {s}
+
+      <div className="mx-auto grid max-w-[1240px] gap-12 px-4 pb-20 pt-6 md:px-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:pt-12">
+        <section className="max-w-2xl">
+          <ol className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Steps">
+            {STEPS.map((s, i) => (
+              <li key={s} aria-current={i === step ? "step" : undefined} className={`flex items-baseline gap-2 ${i === step ? "text-ink" : "text-muted"}`}>
+                <span className={`font-serif text-lg ${i === step ? "text-accent" : ""}`}>{i + 1}</span>
+                <span className={i === step ? "font-medium" : ""}>{s}</span>
               </li>
             ))}
           </ol>
 
           {step === 0 && (
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight">Hey, start with your CV.</h1>
-              <p className="mt-2 max-w-lg text-muted">We read it to find what you share with founders: colleges, past companies, skills and the sectors you care about. Your CV stays in your browser.</p>
+              <h1 className="font-serif text-[2.6rem] leading-[1.08] tracking-[-0.01em] md:text-[3.4rem]">Write to founders who went where you went.</h1>
+              <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-muted">
+                Kinship reads your CV, finds the Indian startup founders you share a college, company or sector with, and drafts a short email that only says what&apos;s true for both of you. Your CV is read once and kept only in this browser.
+              </p>
               {!paste ? (
                 <div
                   onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
                   onDragLeave={() => setDrag(false)}
                   onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) parse(f); }}
-                  className={`mt-8 grid place-items-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition ${drag ? "border-accent bg-accent-soft" : "border-line"}`}>
+                  className={`mt-10 rounded-[10px] border border-dashed px-6 py-10 transition-colors ${drag ? "border-accent bg-accent-soft" : "border-[#b9c3ce] bg-panel/60"}`}>
                   {busy ? (
-                    <div className="flex items-center gap-2 text-muted"><Loader2 className="animate-spin" size={18} /> Reading your CV…</div>
+                    <div role="status" className="flex items-center gap-2 text-muted"><Loader2 className="animate-spin" size={18} /> Reading your CV. This takes a few seconds.</div>
                   ) : (
                     <>
-                      <Upload className="text-muted" />
-                      <p className="mt-3 font-medium">Drag and drop your CV here</p>
-                      <p className="text-sm text-muted">PDF, under 5 MB</p>
-                      <div className="mt-5 flex flex-wrap justify-center gap-2">
-                        <button className="btn-primary" onClick={() => fileRef.current?.click()}><FileText size={15} /> Choose PDF</button>
+                      <p className="font-medium">Drop your CV here, or choose a file</p>
+                      <p className="mt-1 text-sm text-muted">PDF, under 5 MB</p>
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        <button className="btn-primary" onClick={() => fileRef.current?.click()}>Choose PDF</button>
                         <button className="btn-ghost" onClick={useSample}>Try a sample CV</button>
-                        <button className="btn-ghost" onClick={() => setPaste(true)}>Paste text instead</button>
+                        <button className="btn-quiet" onClick={() => setPaste(true)}>Paste text instead</button>
                       </div>
                     </>
                   )}
                   <input ref={fileRef} type="file" accept="application/pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) parse(f); }} />
                 </div>
               ) : (
-                <div className="mt-8">
-                  <textarea className="input h-56 font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your CV or LinkedIn 'About + Experience' text" />
+                <div className="mt-10">
+                  <label className="label" htmlFor="cvtext">Your CV as text</label>
+                  <textarea id="cvtext" className="input h-56 text-sm" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your CV, or the About and Experience sections of your LinkedIn" />
                   <div className="mt-3 flex gap-2">
-                    <button className="btn-primary" disabled={busy || text.length < 50} onClick={() => parse(undefined, text)}>{busy ? <Loader2 className="animate-spin" size={15} /> : null} Continue</button>
-                    <button className="btn-ghost" onClick={() => setPaste(false)}>Upload PDF instead</button>
+                    <button className="btn-primary" disabled={busy || text.length < 50} onClick={() => parse(undefined, text)}>{busy && <Loader2 className="animate-spin" size={15} />} Continue</button>
+                    <button className="btn-ghost" onClick={() => setPaste(false)}>Upload a PDF instead</button>
                   </div>
                 </div>
               )}
-              {err && <p className="mt-4 text-sm text-red-600">{err}</p>}
+              {err && <p role="alert" className="mt-4 text-sm text-red-700">{err}</p>}
+              <p className="mt-10 border-t border-line pt-4 text-sm text-muted">
+                {startups.length} Indian startups and {FOUNDERS} founders, chosen by hand. Founder backgrounds come from public sources, linked on each profile.
+              </p>
             </div>
           )}
 
           {step === 1 && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight">A few questions.</h1>
-                <p className="mt-2 text-muted">These are the details a CV doesn&apos;t capture, and often the best openers.</p>
+                <h1 className="display">A few things a CV doesn&apos;t say.</h1>
+                <p className="mt-3 text-muted">These often make the best openers. Skip any you like.</p>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="label">Where did you grow up?</label><input className="input" value={p.hometown} onChange={(e) => up({ hometown: e.target.value })} placeholder="e.g. Jaipur" /></div>
-                <div><label className="label">High school</label><input className="input" value={p.school} onChange={(e) => up({ school: e.target.value })} placeholder="e.g. DPS R.K. Puram" /></div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div><label className="label" htmlFor="home">Where did you grow up?</label><input id="home" className="input" value={p.hometown} onChange={(e) => up({ hometown: e.target.value })} placeholder="Jaipur" /></div>
+                <div><label className="label" htmlFor="school">High school</label><input id="school" className="input" value={p.school} onChange={(e) => up({ school: e.target.value })} placeholder="DPS R.K. Puram" /></div>
               </div>
-              <div><label className="label">What do you spend real time on outside school or work?</label>
-                <textarea className="input h-20" value={p.outside} onChange={(e) => up({ outside: e.target.value })} placeholder="e.g. quizzing, running a college fest, open-source, cricket" /></div>
-              <div><label className="label">What are you looking for?</label>
-                <textarea className="input h-20" value={p.goal} onChange={(e) => up({ goal: e.target.value })} placeholder="e.g. backend engineering roles at early-stage fintech or AI startups in Bengaluru" /></div>
+              <div><label className="label" htmlFor="out">What do you spend real time on outside school or work?</label>
+                <textarea id="out" className="input h-20" value={p.outside} onChange={(e) => up({ outside: e.target.value })} placeholder="Quizzing, running a college fest, open source, cricket" /></div>
+              <div><label className="label" htmlFor="goal">What are you looking for?</label>
+                <textarea id="goal" className="input h-20" value={p.goal} onChange={(e) => up({ goal: e.target.value })} placeholder="Backend engineering roles at early-stage fintech or AI startups in Bengaluru" /></div>
               <div className="flex gap-2">
-                <button className="btn-primary" onClick={() => setStep(2)}>Continue <ArrowRight size={15} /></button>
+                <button className="btn-primary" onClick={() => setStep(2)}>Continue</button>
                 <button className="btn-ghost" onClick={() => setStep(0)}>Back</button>
               </div>
             </div>
           )}
 
           {step === 2 && (
-            <div className="space-y-5">
+            <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight">Check the facts.</h1>
-                <p className="mt-2 text-muted">Emails only use what&apos;s here, so fix anything wrong and add what we missed.</p>
+                <h1 className="display">Check what Kinship read.</h1>
+                <p className="mt-3 text-muted">Emails use nothing beyond this page, so fix anything wrong and add what was missed.</p>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div><label className="label">Name</label><input className="input" value={p.name} onChange={(e) => up({ name: e.target.value })} /></div>
-                <div><label className="label">Your email</label><input className="input" value={p.email} onChange={(e) => up({ email: e.target.value })} /></div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div><label className="label" htmlFor="name">Name</label><input id="name" className="input" value={p.name} onChange={(e) => up({ name: e.target.value })} /></div>
+                <div><label className="label" htmlFor="email">Your email</label><input id="email" className="input" value={p.email} onChange={(e) => up({ email: e.target.value })} /></div>
               </div>
-              <div><label className="label">How you introduce yourself</label>
-                <input className="input" value={p.headline} onChange={(e) => up({ headline: e.target.value })} placeholder="a final-year CS student at IIT Bombay" />
-                <p className="mt-1 text-xs text-muted">Used as “I&apos;m {p.name || "Name"}, {p.headline || "…"}.”</p></div>
-              <div><label className="label">Education</label><TagInput value={p.education} onChange={(v) => up({ education: v })} placeholder="IIT Bombay" /></div>
-              <div><label className="label">Companies (jobs & internships)</label><TagInput value={p.companies} onChange={(v) => up({ companies: v })} placeholder="Razorpay" /></div>
-              <div><label className="label">Skills</label><TagInput value={p.skills} onChange={(v) => up({ skills: v })} /></div>
-              <div><label className="label">Sectors & interests</label><TagInput value={p.interests} onChange={(v) => up({ interests: v })} placeholder="AI, Fintech, Space tech…" /></div>
-              <div><label className="label">Cities</label><TagInput value={p.cities} onChange={(v) => up({ cities: v })} placeholder="Bengaluru" /></div>
+              <div><label className="label" htmlFor="headline">How you introduce yourself</label>
+                <input id="headline" className="input" value={p.headline} onChange={(e) => up({ headline: e.target.value })} placeholder="a final-year CS student at IIT Bombay" />
+                <p className="hint">Completes the sentence &ldquo;I&apos;m {p.name || "your name"}, …&rdquo;</p></div>
+              <div><label className="label" htmlFor="edu">Colleges</label><TagInput id="edu" value={p.education} onChange={(v) => up({ education: v })} placeholder="IIT Bombay" /></div>
+              <div><label className="label" htmlFor="co">Companies, including internships</label><TagInput id="co" value={p.companies} onChange={(v) => up({ companies: v })} placeholder="Razorpay" /></div>
+              <div><label className="label" htmlFor="sk">Skills</label><TagInput id="sk" value={p.skills} onChange={(v) => up({ skills: v })} /></div>
+              <div><label className="label" htmlFor="in">Sectors you care about</label><TagInput id="in" value={p.interests} onChange={(v) => up({ interests: v })} placeholder="AI, Fintech, Space tech" /></div>
+              <div><label className="label" htmlFor="ci">Cities</label><TagInput id="ci" value={p.cities} onChange={(v) => up({ cities: v })} placeholder="Bengaluru" /></div>
               <div className="flex gap-2 pt-2">
-                <button className="btn-primary" disabled={!p.name} onClick={finish}>Find my people <ArrowRight size={15} /></button>
+                <button className="btn-primary" disabled={!p.name} onClick={finish}>Find my founders</button>
                 <button className="btn-ghost" onClick={() => setStep(1)}>Back</button>
               </div>
             </div>
           )}
         </section>
 
-        <aside className="card h-fit p-5 lg:sticky lg:top-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">What Kinship read</h2>
-            {usedLlm !== null && <span className="text-xs text-muted">{usedLlm ? "rules + local LLM" : "rules"}</span>}
-          </div>
-          {!p.education.length && !p.companies.length ? (
-            <p className="mt-3 text-sm text-muted">Facts from your CV and answers show up here.</p>
-          ) : (
-            <div className="mt-4 space-y-4">
-              {p.name && <div className="text-sm"><b>{p.name}</b><div className="text-muted">{p.headline}</div></div>}
-              {facts.filter(([, v]) => v.length).map(([k, v]) => (
-                <div key={k}>
-                  <div className="label">{k}</div>
-                  <div className="flex flex-wrap gap-1.5">{v.map((x) => <span key={x} className="chip">{x}</span>)}</div>
-                </div>
-              ))}
-              {(p.hometown || p.outside) && (
-                <div>
-                  <div className="label">From your answers</div>
-                  <p className="text-sm text-ink/80">{[p.hometown && `Grew up in ${p.hometown}`, p.school, p.outside].filter(Boolean).join(" · ")}</p>
-                </div>
-              )}
+        <aside className="h-fit lg:sticky lg:top-8">
+          <div className="sheet px-7 py-7">
+            <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
+              <h2 className="font-serif text-[1.2rem]">What Kinship read</h2>
+              {usedLlm !== null && <span className="text-xs text-muted">{usedLlm ? "Rules, checked by a local model" : "Rules only"}</span>}
             </div>
-          )}
+            {!hasFacts ? (
+              <p className="mt-4 text-sm leading-relaxed text-muted">Your introduction and the facts found in your CV will appear here, for you to check before anything is ranked.</p>
+            ) : (
+              <>
+                <p className="mt-5 font-serif text-[1.15rem] leading-relaxed">&ldquo;I&apos;m {p.name || "…"}, {p.headline || "…"}.&rdquo;</p>
+                <dl className="mt-5 space-y-3 text-sm">
+                  {facts.filter(([, v]) => v.length).map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[92px_1fr] gap-3 border-t border-line pt-3">
+                      <dt className="text-muted">{k}</dt><dd>{v.join(", ")}</dd>
+                    </div>
+                  ))}
+                  {(p.hometown || p.outside) && (
+                    <div className="grid grid-cols-[92px_1fr] gap-3 border-t border-line pt-3">
+                      <dt className="text-muted">Beyond the CV</dt>
+                      <dd>{[p.hometown && `Grew up in ${p.hometown}`, p.school, p.outside].filter(Boolean).join(". ")}</dd>
+                    </div>
+                  )}
+                </dl>
+              </>
+            )}
+          </div>
         </aside>
       </div>
     </div>
