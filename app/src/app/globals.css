@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --ink: #16181d;
+  --muted: #6b7280;
+  --line: #e7e5e0;
+  --accent: #2f5bea;
+  --accent-soft: #eef2fe;
+  --good: #15803d;
+  --warn: #b45309;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+@utility btn-primary { @apply btn bg-accent text-white hover:brightness-110; }
+@utility btn-ghost { @apply btn border border-line bg-panel text-ink hover:bg-bg; }
+@utility card { @apply rounded-xl border border-line bg-panel; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-bg px-2 py-0.5 text-xs text-ink; }
+@utility input { @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/15; }
+@utility label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted; }

@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+.env*
+!.env.example
+Proofr _ Tech Internship Assignment Brief.md
+.claude/settings.local.json

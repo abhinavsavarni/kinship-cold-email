@@ -1,0 +1,20 @@
+import { extractText, getDocumentProxy } from "unpdf";
+import fs from "node:fs";
+import { extractProfile } from "../src/lib/extract";
+import { rankPeople } from "../src/lib/rank";
+import { composeDraft } from "../src/lib/compose";
+(async () => {
+  const pdf = await getDocumentProxy(new Uint8Array(fs.readFileSync("public/sample-cv.pdf")));
+  const { text } = await extractText(pdf, { mergePages: true });
+  let t = Date.now();
+  const { facts, usedLlm } = await extractProfile(text as string);
+  console.log("LLM:", usedLlm, Date.now()-t, "ms\n", JSON.stringify(facts, null, 1));
+  const profile = { hometown: "Delhi", school: "DPS RK Puram", outside: "cricket, building side projects", goal: "SDE roles at AI or fintech startups", ...facts } as import("../src/lib/types").Profile;
+  const ranked = rankPeople(profile);
+  for (const r of ranked.slice(0, 12)) console.log(r.score, r.person.name, "@", r.person.startup.name, "|", r.reasons.map(x=>x.label).join(", "));
+  t = Date.now();
+  const d = await composeDraft(profile, ranked[0]);
+  console.log("\n", Date.now()-t, "ms", d.generatedBy, "\nSUBJECT:", d.subject, "\n", d.body);
+  const d2 = await composeDraft(profile, ranked[3]);
+  console.log("\n", d2.generatedBy, "\nSUBJECT:", d2.subject, "\n", d2.body);
+})();

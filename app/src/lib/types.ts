@@ -1,0 +1,89 @@
+export type Founder = {
+  name: string;
+  role: string;
+  education: string[];
+  previous: string[];
+};
+
+export type Startup = {
+  id: string;
+  name: string;
+  domain: string;
+  city: string;
+  sectors: string[];
+  stage: string;
+  founded: number;
+  about: string;
+  why: string;
+  founders: Founder[];
+  sources: string[];
+};
+
+export type EmailCandidate = {
+  email: string;
+  pattern: string;
+  prior: number;
+  confidence: number;
+  status: "unverified" | "valid" | "invalid" | "catch_all" | "no_mx";
+};
+
+export type EmailInfo = {
+  mxProvider: string;
+  mxHosts: string[];
+  catchAll: boolean | null;
+  best: EmailCandidate;
+  candidates: EmailCandidate[];
+};
+
+/** A founder joined with their company: the unit we rank, view, email and track. */
+export type Person = Founder & {
+  id: string; // `${startupId}:${slug(name)}`
+  startup: Startup;
+  email: EmailInfo | null;
+};
+
+/** Facts extracted from the user's CV + answers. Everything here is user-editable. */
+export type Profile = {
+  name: string;
+  email: string;
+  headline: string; // "a final-year CS student at IIT Bombay"
+  education: string[]; // canonical, e.g. "IIT Bombay"
+  companies: string[]; // past employers / internships
+  skills: string[];
+  interests: string[]; // sectors + free-text interests
+  cities: string[]; // where they live / want to work
+  hometown: string;
+  school: string;
+  outside: string; // what they spend real time on outside work
+  goal: string; // what they are looking for
+  cvFileName?: string;
+};
+
+export type MatchReason = {
+  kind: "school" | "school_family" | "company" | "alumni" | "sector" | "skill" | "city";
+  label: string; // short chip text, e.g. "IIT Bombay"
+  detail: string; // full sentence, e.g. "Both studied at IIT Bombay"
+  weight: number;
+};
+
+export type RankedPerson = { person: Person; score: number; reasons: MatchReason[] };
+
+export type Draft = {
+  personId: string;
+  subject: string;
+  body: string;
+  factsUsed: string[];
+  generatedBy: "llm" | "template";
+  updatedAt: string;
+};
+
+export const STAGES = ["To contact", "Drafted", "Sent", "Replied", "Meeting booked", "Closed"] as const;
+export type Stage = (typeof STAGES)[number];
+
+export type PipelineEntry = {
+  personId: string;
+  stage: Stage;
+  history: { stage: Stage; at: string; note?: string }[];
+  note?: string;
+  followUpOn?: string; // ISO date
+};
