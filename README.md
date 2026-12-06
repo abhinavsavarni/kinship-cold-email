@@ -36,7 +36,7 @@ ollama serve &
 ollama pull qwen2.5:3b       # 1.9 GB, runs on an 8 GB laptop
 ```
 
-**Optional: test sending via your Gmail.** Create an app password (Google Account → Security → 2-Step Verification → App passwords), then set `SMTP_USER`, `SMTP_PASS` and `TEST_RECIPIENT` in `app/.env.local`. **Every send goes to `TEST_RECIPIENT` only, never to a founder.** Without SMTP, the "Open in Gmail" button opens a compose window addressed to you.
+**Optional: test sending via your Gmail.** Create an app password (Google Account → Security → 2-Step Verification → App passwords), then set `SMTP_USER`, `SMTP_PASS` and `TEST_RECIPIENT` in `app/.env.local`. **Every send goes to `TEST_RECIPIENT` only, never to a founder.** Without SMTP, the "Open in Gmail" button opens a compose window: addressed to the founder if they published their address, with the To field empty otherwise. Nothing is sent until you press Send in Gmail.
 
 **Re-run the email finder:**
 ```bash

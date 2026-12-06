@@ -47,30 +47,6 @@
  },
  "drafts": [
   {
-   "personId": "composio:soham-ganatra",
-   "subject": "Fellow IIT Bombay alum interested in Composio",
-   "body": "Hi Soham,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents. Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.\n\nWould you be open to a 15-minute call to hear how Composio thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
-   "factsUsed": [
-    "You and Soham both studied at IIT Bombay",
-    "You're interested in AI, which is what Composio builds"
-   ],
-   "factSpans": [
-    {
-     "fact": "You and Soham both studied at IIT Bombay",
-     "text": "I noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents.",
-     "kind": "school"
-    },
-    {
-     "fact": "You're interested in AI, which is what Composio builds",
-     "text": "Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.",
-     "kind": "sector"
-    }
-   ],
-   "generatedBy": "example",
-   "senderName": "Arjun Mehta",
-   "updatedAt": ""
-  },
-  {
    "personId": "composio:karan-vaidya",
    "subject": "Fellow IIT Bombay alum interested in Composio",
    "body": "Hi Karan,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nAs a fellow IIT Bombay graduate, I wanted to write to you directly about the work Composio is doing with AI agents. An integration layer that lets AI agents use real apps is the kind of AI work I'd most like to learn from.\n\nWould you be open to a 15-minute call to hear how Composio thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
@@ -95,22 +71,22 @@
    "updatedAt": ""
   },
   {
-   "personId": "browserstack:ritesh-arora",
-   "subject": "Fellow IIT Bombay alum interested in BrowserStack",
-   "body": "Hi Ritesh,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum. Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.\n\nWould you be open to a 15-minute call to hear how BrowserStack thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "personId": "composio:soham-ganatra",
+   "subject": "Fellow IIT Bombay alum interested in Composio",
+   "body": "Hi Soham,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents. Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.\n\nWould you be open to a 15-minute call to hear how Composio thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
    "factsUsed": [
-    "You and Ritesh both studied at IIT Bombay",
-    "You're interested in Developer tools, which is what BrowserStack builds"
+    "You and Soham both studied at IIT Bombay",
+    "You're interested in AI, which is what Composio builds"
    ],
    "factSpans": [
     {
-     "fact": "You and Ritesh both studied at IIT Bombay",
-     "text": "I noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum.",
+     "fact": "You and Soham both studied at IIT Bombay",
+     "text": "I noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents.",
      "kind": "school"
     },
     {
-     "fact": "You're interested in Developer tools, which is what BrowserStack builds",
-     "text": "Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.",
+     "fact": "You're interested in AI, which is what Composio builds",
+     "text": "Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.",
      "kind": "sector"
     }
    ],
@@ -143,30 +119,6 @@
    "updatedAt": ""
   },
   {
-   "personId": "krutrim:bhavish-aggarwal",
-   "subject": "Fellow IIT Bombay alum interested in Krutrim",
-   "body": "Hi Bhavish,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI saw that you studied at IIT Bombay too, and that's a big part of why I'm writing. An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.\n\nWould you be open to a 15-minute call to hear how Krutrim thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
-   "factsUsed": [
-    "You and Bhavish both studied at IIT Bombay",
-    "You're interested in AI, which is what Krutrim builds"
-   ],
-   "factSpans": [
-    {
-     "fact": "You and Bhavish both studied at IIT Bombay",
-     "text": "I saw that you studied at IIT Bombay too, and that's a big part of why I'm writing.",
-     "kind": "school"
-    },
-    {
-     "fact": "You're interested in AI, which is what Krutrim builds",
-     "text": "An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.",
-     "kind": "sector"
-    }
-   ],
-   "generatedBy": "example",
-   "senderName": "Arjun Mehta",
-   "updatedAt": ""
-  },
-  {
    "personId": "sarvam-ai:pratyush-kumar",
    "subject": "Fellow IIT Bombay alum interested in Sarvam AI",
    "body": "Hi Pratyush,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nAs a fellow IIT Bombay alum, I've been following what Sarvam AI is building and wanted to reach out. Indic-language LLMs and speech models are the part of AI I care about most.\n\nWould you be open to a 15-minute call to hear how Sarvam AI thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
@@ -183,6 +135,54 @@
     {
      "fact": "You're interested in AI, which is what Sarvam AI builds",
      "text": "Indic-language LLMs and speech models are the part of AI I care about most.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "browserstack:ritesh-arora",
+   "subject": "Fellow IIT Bombay alum interested in BrowserStack",
+   "body": "Hi Ritesh,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum. Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.\n\nWould you be open to a 15-minute call to hear how BrowserStack thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Ritesh both studied at IIT Bombay",
+    "You're interested in Developer tools, which is what BrowserStack builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Ritesh both studied at IIT Bombay",
+     "text": "I noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in Developer tools, which is what BrowserStack builds",
+     "text": "Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "krutrim:bhavish-aggarwal",
+   "subject": "Fellow IIT Bombay alum interested in Krutrim",
+   "body": "Hi Bhavish,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI saw that you studied at IIT Bombay too, and that's a big part of why I'm writing. An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.\n\nWould you be open to a 15-minute call to hear how Krutrim thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Bhavish both studied at IIT Bombay",
+    "You're interested in AI, which is what Krutrim builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Bhavish both studied at IIT Bombay",
+     "text": "I saw that you studied at IIT Bombay too, and that's a big part of why I'm writing.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in AI, which is what Krutrim builds",
+     "text": "An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.",
      "kind": "sector"
     }
    ],
@@ -303,7 +303,7 @@
    ]
   },
   {
-   "personId": "krutrim:bhavish-aggarwal",
+   "personId": "sarvam-ai:pratyush-kumar",
    "history": [
     {
      "stage": "Drafted",
@@ -312,7 +312,7 @@
    ]
   },
   {
-   "personId": "sarvam-ai:pratyush-kumar",
+   "personId": "krutrim:bhavish-aggarwal",
    "history": [
     {
      "stage": "Drafted",

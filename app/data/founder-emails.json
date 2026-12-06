@@ -1,6 +1,37 @@
 {
-  "generatedAt": "2026-12-06T07:34:17.879Z",
+  "generatedAt": "2026-12-06T18:08:30.239Z",
   "smtpChecked": false,
+  "stats": {
+    "publishedFounders": 30,
+    "publishedOnWorkDomain": 25,
+    "patternConfirmedFounders": 9,
+    "guessOnly": 62,
+    "bySourceType": {
+      "company-site": 2,
+      "hn": 2,
+      "github": 12,
+      "github-profile": 6,
+      "press": 2,
+      "personal-site": 2,
+      "filing": 7,
+      "app-store": 1,
+      "social": 1
+    },
+    "guesserVsPublished": {
+      "checked": 25,
+      "top1": 18,
+      "top3": 18,
+      "anyOf9": 19,
+      "misses": [
+        "nithin.k@zerodha.com ({first}.{l})",
+        "nikhil.k@zerodha.com ({first}.{l})",
+        "harsha@swiggy.in (published)",
+        "p@atlan.com (published)",
+        "pulkitsir@vedantu.com (published)",
+        "tarun.m@atherenergy.com ({first}.{l})"
+      ]
+    }
+  },
   "results": [
     {
       "startupId": "sarvam-ai",
@@ -15,17 +46,27 @@
       "best": {
         "email": "vivek@sarvam.ai",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "pratyush@sarvam.ai",
+          "founder": "Pratyush Kumar",
+          "source": "https://github.com/PeoplePlusAI/adbhut-india/commit/d1398ed38f6d1d5bd8837c7b8a28a462404da911"
+        }
       },
       "candidates": [
         {
           "email": "vivek@sarvam.ai",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "pratyush@sarvam.ai",
+            "founder": "Pratyush Kumar",
+            "source": "https://github.com/PeoplePlusAI/adbhut-india/commit/d1398ed38f6d1d5bd8837c7b8a28a462404da911"
+          }
         },
         {
           "email": "vivek.raghavan@sarvam.ai",
@@ -98,17 +139,23 @@
       "best": {
         "email": "pratyush@sarvam.ai",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/PeoplePlusAI/adbhut-india/commit/d1398ed38f6d1d5bd8837c7b8a28a462404da911",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "pratyush@sarvam.ai",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/PeoplePlusAI/adbhut-india/commit/d1398ed38f6d1d5bd8837c7b8a28a462404da911",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "pratyush.kumar@sarvam.ai",
@@ -176,7 +223,7 @@
       "mxProvider": "Google Workspace",
       "mxHosts": [
         "aspmx.l.google.com",
-        "alt1.aspmx.l.google.com"
+        "alt2.aspmx.l.google.com"
       ],
       "catchAll": null,
       "best": {
@@ -266,17 +313,27 @@
       "best": {
         "email": "soham@composio.dev",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "karan@composio.dev",
+          "founder": "Karan Vaidya",
+          "source": "https://github.com/ComposioHQ/composio/commit/6147c3a781458bc4a4ed4dc56979c7f240b88427"
+        }
       },
       "candidates": [
         {
           "email": "soham@composio.dev",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "karan@composio.dev",
+            "founder": "Karan Vaidya",
+            "source": "https://github.com/ComposioHQ/composio/commit/6147c3a781458bc4a4ed4dc56979c7f240b88427"
+          }
         },
         {
           "email": "soham.ganatra@composio.dev",
@@ -350,17 +407,23 @@
       "best": {
         "email": "karan@composio.dev",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/ComposioHQ/composio/commit/6147c3a781458bc4a4ed4dc56979c7f240b88427",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "karan@composio.dev",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/ComposioHQ/composio/commit/6147c3a781458bc4a4ed4dc56979c7f240b88427",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "karan.vaidya@composio.dev",
@@ -434,17 +497,27 @@
       "best": {
         "email": "mukund@emergent.sh",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "madhav@emergent.sh",
+          "founder": "Madhav Jha",
+          "source": "https://github.com/maddyonline/lumiere-cinema-ticketing/commit/18e98f8272f3cedbed8ac97da22b351e1c732058"
+        }
       },
       "candidates": [
         {
           "email": "mukund@emergent.sh",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "madhav@emergent.sh",
+            "founder": "Madhav Jha",
+            "source": "https://github.com/maddyonline/lumiere-cinema-ticketing/commit/18e98f8272f3cedbed8ac97da22b351e1c732058"
+          }
         },
         {
           "email": "mukund.jha@emergent.sh",
@@ -518,17 +591,23 @@
       "best": {
         "email": "madhav@emergent.sh",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/maddyonline/lumiere-cinema-ticketing/commit/18e98f8272f3cedbed8ac97da22b351e1c732058",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "madhav@emergent.sh",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/maddyonline/lumiere-cinema-ticketing/commit/18e98f8272f3cedbed8ac97da22b351e1c732058",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "madhav.jha@emergent.sh",
@@ -602,17 +681,34 @@
       "best": {
         "email": "harshil@razorpay.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/harshilmathur/fablex/commit/0890cc983564596612dda5909330899d37cab389",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "harshil@razorpay.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/harshilmathur/fablex/commit/0890cc983564596612dda5909330899d37cab389",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
+        },
+        {
+          "email": "harshilmathur@gmail.com",
+          "pattern": "{first}{last}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/harshilmathur",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06",
+          "offDomain": true
         },
         {
           "email": "harshil.mathur@razorpay.com",
@@ -686,17 +782,34 @@
       "best": {
         "email": "shashank@razorpay.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://news.ycombinator.com/user?id=shk",
+        "sourceType": "hn",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "shashank@razorpay.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://news.ycombinator.com/user?id=shk",
+          "sourceType": "hn",
+          "foundOn": "2026-12-06"
+        },
+        {
+          "email": "shashankkumar.me@gmail.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/shashankkumar",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06",
+          "offDomain": true
         },
         {
           "email": "shashank.kumar@razorpay.com",
@@ -1187,13 +1300,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "nithin@zerodha.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "nithin.k@zerodha.com",
+        "pattern": "{first}.{l}",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://zerodha.com/contact/",
+        "sourceType": "company-site",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "nithin.k@zerodha.com",
+          "pattern": "{first}.{l}",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://zerodha.com/contact/",
+          "sourceType": "company-site",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "nithin@zerodha.com",
           "pattern": "{first}",
@@ -1271,13 +1397,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "nikhil@zerodha.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "nikhil.k@zerodha.com",
+        "pattern": "{first}.{l}",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://zerodha.com/contact/",
+        "sourceType": "company-site",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "nikhil.k@zerodha.com",
+          "pattern": "{first}.{l}",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://zerodha.com/contact/",
+          "sourceType": "company-site",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "nikhil@zerodha.com",
           "pattern": "{first}",
@@ -2697,13 +2836,28 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "misbah@myjar.app",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "misbah.ashraf786@gmail.com",
+        "pattern": "published",
+        "prior": 0,
+        "confidence": 0.9,
+        "status": "published",
+        "source": "https://github.com/Misbah6317",
+        "sourceType": "github-profile",
+        "foundOn": "2026-12-06",
+        "offDomain": true
       },
       "candidates": [
+        {
+          "email": "misbah.ashraf786@gmail.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/Misbah6317",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
         {
           "email": "misbah@myjar.app",
           "pattern": "{first}",
@@ -2947,13 +3101,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "sriharsha@swiggy.in",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "harsha@swiggy.in",
+        "pattern": "published",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "harsha@swiggy.in",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "sriharsha@swiggy.in",
           "pattern": "{first}",
@@ -3033,17 +3200,23 @@
       "best": {
         "email": "nandan@swiggy.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "nandan@swiggy.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "nandan.reddy@swiggy.in",
@@ -3117,17 +3290,23 @@
       "best": {
         "email": "rahul@swiggy.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "rahul@swiggy.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "rahul.jaimini@swiggy.in",
@@ -3195,7 +3374,7 @@
       "mxProvider": "Google Workspace",
       "mxHosts": [
         "aspmx.l.google.com",
-        "alt1.aspmx.l.google.com"
+        "alt2.aspmx.l.google.com"
       ],
       "catchAll": null,
       "best": {
@@ -3279,7 +3458,7 @@
       "mxProvider": "Google Workspace",
       "mxHosts": [
         "aspmx.l.google.com",
-        "alt1.aspmx.l.google.com"
+        "alt2.aspmx.l.google.com"
       ],
       "catchAll": null,
       "best": {
@@ -4625,19 +4804,50 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "abhinav@postman.com",
+        "email": "abhinav@getpostman.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.9,
+        "status": "published",
+        "source": "https://news.ycombinator.com/item?id=9686354",
+        "sourceType": "hn",
+        "foundOn": "2026-12-06",
+        "offDomain": true
       },
       "candidates": [
         {
+          "email": "abhinav@getpostman.com",
+          "pattern": "{first}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://news.ycombinator.com/item?id=9686354",
+          "sourceType": "hn",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
+        {
+          "email": "rickyast@gmail.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/a85/File-Sorter/commit/e53a25ae317377a36818e98243eb7f88c262c2ee",
+          "sourceType": "github",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
+        {
           "email": "abhinav@postman.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "abhijit@postman.com",
+            "founder": "Abhijit Kane",
+            "source": "https://github.com/postmanlabs/postman-app-support/commit/b0fd20482203e70e7e19a0d35a047d7ef5bfe963"
+          }
         },
         {
           "email": "abhinav.asthana@postman.com",
@@ -4711,17 +4921,23 @@
       "best": {
         "email": "ankit@postman.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/sobtiankit",
+        "sourceType": "github-profile",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "ankit@postman.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/sobtiankit",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "ankit.sobti@postman.com",
@@ -4795,17 +5011,34 @@
       "best": {
         "email": "abhijit@postman.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/postmanlabs/postman-app-support/commit/b0fd20482203e70e7e19a0d35a047d7ef5bfe963",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "abhijit@postman.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/postmanlabs/postman-app-support/commit/b0fd20482203e70e7e19a0d35a047d7ef5bfe963",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
+        },
+        {
+          "email": "abhijitkane@gmail.com",
+          "pattern": "{first}{last}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/abhijitkane",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06",
+          "offDomain": true
         },
         {
           "email": "abhijit.kane@postman.com",
@@ -4961,13 +5194,28 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "nakul@browserstack.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "nakula@gmail.com",
+        "pattern": "{first}{l}",
+        "prior": 0,
+        "confidence": 0.9,
+        "status": "published",
+        "source": "https://github.com/browserstack/browserstack-bitrise-xcui-step/commit/5fe50f0a9c30d0583a614b48c3733f1353417ea5",
+        "sourceType": "github",
+        "foundOn": "2026-12-06",
+        "offDomain": true
       },
       "candidates": [
+        {
+          "email": "nakula@gmail.com",
+          "pattern": "{first}{l}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/browserstack/browserstack-bitrise-xcui-step/commit/5fe50f0a9c30d0583a614b48c3733f1353417ea5",
+          "sourceType": "github",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
         {
           "email": "nakul@browserstack.com",
           "pattern": "{first}",
@@ -5045,13 +5293,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "tanmai@hasura.io",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "tanmaig@hasura.io",
+        "pattern": "{first}{l}",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/coco98/random-stuff/commit/a2a1885c22f460c6ab0a0df24fce7cf64dbc13bb",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "tanmaig@hasura.io",
+          "pattern": "{first}{l}",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/coco98/random-stuff/commit/a2a1885c22f460c6ab0a0df24fce7cf64dbc13bb",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "tanmai@hasura.io",
           "pattern": "{first}",
@@ -5078,13 +5339,6 @@
           "pattern": "{f}{last}",
           "prior": 0.07,
           "confidence": 0.07,
-          "status": "unverified"
-        },
-        {
-          "email": "tanmaig@hasura.io",
-          "pattern": "{first}{l}",
-          "prior": 0.05,
-          "confidence": 0.05,
           "status": "unverified"
         },
         {
@@ -5131,17 +5385,23 @@
       "best": {
         "email": "rajoshi@hasura.io",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/rajoshighosh/chadgpt-confidently-wrong-ai/commit/948a1ab1d0141308e5b84a0a5a09b069e37e4782",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "rajoshi@hasura.io",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/rajoshighosh/chadgpt-confidently-wrong-ai/commit/948a1ab1d0141308e5b84a0a5a09b069e37e4782",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "rajoshi.ghosh@hasura.io",
@@ -5213,13 +5473,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "prukalpa@atlan.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "p@atlan.com",
+        "pattern": "published",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://prukalpa.com/",
+        "sourceType": "personal-site",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "p@atlan.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://prukalpa.com/",
+          "sourceType": "personal-site",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "prukalpa@atlan.com",
           "pattern": "{first}",
@@ -5299,17 +5572,23 @@
       "best": {
         "email": "varun@atlan.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/atlanhq/argopm/commit/bcb776a4e5cc6cf22df231cdf610f982f7c75b16",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "varun@atlan.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/atlanhq/argopm/commit/bcb776a4e5cc6cf22df231cdf610f982f7c75b16",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "varun.banka@atlan.com",
@@ -6724,17 +7003,27 @@
       "best": {
         "email": "rohan@pocketfm.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "prateek@pocketfm.com",
+          "founder": "Prateek Dixit",
+          "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm"
+        }
       },
       "candidates": [
         {
           "email": "rohan@pocketfm.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "prateek@pocketfm.com",
+            "founder": "Prateek Dixit",
+            "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm"
+          }
         },
         {
           "email": "rohan.nayak@pocketfm.com",
@@ -6808,17 +7097,23 @@
       "best": {
         "email": "prateek@pocketfm.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm",
+        "sourceType": "app-store",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "prateek@pocketfm.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm",
+          "sourceType": "app-store",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "prateek.dixit@pocketfm.com",
@@ -6892,17 +7187,27 @@
       "best": {
         "email": "nishanth@pocketfm.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "prateek@pocketfm.com",
+          "founder": "Prateek Dixit",
+          "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm"
+        }
       },
       "candidates": [
         {
           "email": "nishanth@pocketfm.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "prateek@pocketfm.com",
+            "founder": "Prateek Dixit",
+            "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm"
+          }
         },
         {
           "email": "nishanth.ks@pocketfm.com",
@@ -7144,17 +7449,23 @@
       "best": {
         "email": "gaurav@unacademy.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.businesstoday.in/latest/corporate/story/painful-to-see-talented-people-leave-us-unacademys-gaurav-munjal-laments-sacking-350-employees-352154-2022-11-08",
+        "sourceType": "press",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "gaurav@unacademy.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.businesstoday.in/latest/corporate/story/painful-to-see-talented-people-leave-us-unacademys-gaurav-munjal-laments-sacking-350-employees-352154-2022-11-08",
+          "sourceType": "press",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "gaurav.munjal@unacademy.com",
@@ -7228,17 +7539,27 @@
       "best": {
         "email": "roman@unacademy.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "gaurav@unacademy.com",
+          "founder": "Gaurav Munjal",
+          "source": "https://www.businesstoday.in/latest/corporate/story/painful-to-see-talented-people-leave-us-unacademys-gaurav-munjal-laments-sacking-350-employees-352154-2022-11-08"
+        }
       },
       "candidates": [
         {
           "email": "roman@unacademy.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "gaurav@unacademy.com",
+            "founder": "Gaurav Munjal",
+            "source": "https://www.businesstoday.in/latest/corporate/story/painful-to-see-talented-people-leave-us-unacademys-gaurav-munjal-laments-sacking-350-employees-352154-2022-11-08"
+          }
         },
         {
           "email": "roman.saini@unacademy.com",
@@ -7312,17 +7633,23 @@
       "best": {
         "email": "hemesh@unacademy.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/Unacademy/product-bugs/commit/aec201443b4b6e96b3043c8f8b7bc179c4c35816",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "hemesh@unacademy.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/Unacademy/product-bugs/commit/aec201443b4b6e96b3043c8f8b7bc179c4c35816",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "hemesh.singh@unacademy.com",
@@ -7478,13 +7805,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "pulkit@vedantu.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "pulkitsir@vedantu.com",
+        "pattern": "published",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://t.me/s/v_vap?before=154",
+        "sourceType": "social",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "pulkitsir@vedantu.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://t.me/s/v_vap?before=154",
+          "sourceType": "social",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "pulkit@vedantu.com",
           "pattern": "{first}",
@@ -7648,17 +7988,34 @@
       "best": {
         "email": "abhimanyu@scaler.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://github.com/Princekumar7999/chess-r/commit/971ab5aa90914c641fef488974cbaad885bec798",
+        "sourceType": "github",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "abhimanyu@scaler.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://github.com/Princekumar7999/chess-r/commit/971ab5aa90914c641fef488974cbaad885bec798",
+          "sourceType": "github",
+          "foundOn": "2026-12-06"
+        },
+        {
+          "email": "abhimanyu@interviewbit.com",
+          "pattern": "{first}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://github.com/abhimanyusaxena",
+          "sourceType": "github-profile",
+          "foundOn": "2026-12-06",
+          "offDomain": true
         },
         {
           "email": "abhimanyu.saxena@scaler.com",
@@ -7732,17 +8089,27 @@
       "best": {
         "email": "anshuman@scaler.com",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "abhimanyu@scaler.com",
+          "founder": "Abhimanyu Saxena",
+          "source": "https://github.com/Princekumar7999/chess-r/commit/971ab5aa90914c641fef488974cbaad885bec798"
+        }
       },
       "candidates": [
         {
           "email": "anshuman@scaler.com",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "abhimanyu@scaler.com",
+            "founder": "Abhimanyu Saxena",
+            "source": "https://github.com/Princekumar7999/chess-r/commit/971ab5aa90914c641fef488974cbaad885bec798"
+          }
         },
         {
           "email": "anshuman.singh@scaler.com",
@@ -7814,13 +8181,26 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "tarun@atherenergy.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "tarun.m@atherenergy.com",
+        "pattern": "{first}.{l}",
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.un.org/sites/un2.un.org/files/corporate_energy_compact_-_ather_energy_india_-_2022.pdf",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
+        {
+          "email": "tarun.m@atherenergy.com",
+          "pattern": "{first}.{l}",
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.un.org/sites/un2.un.org/files/corporate_energy_compact_-_ather_energy_india_-_2022.pdf",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
+        },
         {
           "email": "tarun@atherenergy.com",
           "pattern": "{first}",
@@ -7898,13 +8278,30 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "swapnil@atherenergy.com",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "swapnil.j@atherenergy.com",
+        "pattern": "{first}.{l}",
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "tarun.m@atherenergy.com",
+          "founder": "Tarun Mehta",
+          "source": "https://www.un.org/sites/un2.un.org/files/corporate_energy_compact_-_ather_energy_india_-_2022.pdf"
+        }
       },
       "candidates": [
+        {
+          "email": "swapnil.j@atherenergy.com",
+          "pattern": "{first}.{l}",
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "tarun.m@atherenergy.com",
+            "founder": "Tarun Mehta",
+            "source": "https://www.un.org/sites/un2.un.org/files/corporate_energy_compact_-_ather_energy_india_-_2022.pdf"
+          }
+        },
         {
           "email": "swapnil@atherenergy.com",
           "pattern": "{first}",
@@ -7984,17 +8381,23 @@
       "best": {
         "email": "pawan@skyroot.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "pawan@skyroot.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "pawan.chandana@skyroot.in",
@@ -8068,17 +8471,27 @@
       "best": {
         "email": "naga@skyroot.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.8,
+        "status": "pattern_confirmed",
+        "confirmedBy": {
+          "email": "pawan@skyroot.in",
+          "founder": "Pawan Kumar Chandana",
+          "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529"
+        }
       },
       "candidates": [
         {
           "email": "naga@skyroot.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.8,
+          "status": "pattern_confirmed",
+          "confirmedBy": {
+            "email": "pawan@skyroot.in",
+            "founder": "Pawan Kumar Chandana",
+            "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529"
+          }
         },
         {
           "email": "naga.daka@skyroot.in",
@@ -8152,17 +8565,23 @@
       "best": {
         "email": "srinath@agnikul.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "srinath@agnikul.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "srinath.ravichandran@agnikul.in",
@@ -8236,17 +8655,23 @@
       "best": {
         "email": "moin@agnikul.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.97,
+        "status": "published",
+        "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+        "sourceType": "filing",
+        "foundOn": "2026-12-06"
       },
       "candidates": [
         {
           "email": "moin@agnikul.in",
           "pattern": "{first}",
-          "prior": 0.55,
-          "confidence": 0.55,
-          "status": "unverified"
+          "prior": 0,
+          "confidence": 0.97,
+          "status": "published",
+          "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+          "sourceType": "filing",
+          "foundOn": "2026-12-06"
         },
         {
           "email": "moin.spm@agnikul.in",
@@ -8317,13 +8742,28 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "awais@pixxel.space",
+        "email": "awais@pixxel.co.in",
         "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "prior": 0,
+        "confidence": 0.9,
+        "status": "published",
+        "source": "https://spacenews.com/pixxel-partners-with-major-global-mining-company-rio-tinto-to-investigate-benefits-of-hyperspectral-satellite-technology/",
+        "sourceType": "press",
+        "foundOn": "2026-12-06",
+        "offDomain": true
       },
       "candidates": [
+        {
+          "email": "awais@pixxel.co.in",
+          "pattern": "{first}",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://spacenews.com/pixxel-partners-with-major-global-mining-company-rio-tinto-to-investigate-benefits-of-hyperspectral-satellite-technology/",
+          "sourceType": "press",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
         {
           "email": "awais@pixxel.space",
           "pattern": "{first}",
@@ -8400,13 +8840,28 @@
       ],
       "catchAll": null,
       "best": {
-        "email": "kshitij@pixxel.space",
-        "pattern": "{first}",
-        "prior": 0.55,
-        "confidence": 0.55,
-        "status": "unverified"
+        "email": "mail@kshitijkhandelwal.com",
+        "pattern": "published",
+        "prior": 0,
+        "confidence": 0.9,
+        "status": "published",
+        "source": "https://kshitijkhandelwal.com/",
+        "sourceType": "personal-site",
+        "foundOn": "2026-12-06",
+        "offDomain": true
       },
       "candidates": [
+        {
+          "email": "mail@kshitijkhandelwal.com",
+          "pattern": "published",
+          "prior": 0,
+          "confidence": 0.9,
+          "status": "published",
+          "source": "https://kshitijkhandelwal.com/",
+          "sourceType": "personal-site",
+          "foundOn": "2026-12-06",
+          "offDomain": true
+        },
         {
           "email": "kshitij@pixxel.space",
           "pattern": "{first}",

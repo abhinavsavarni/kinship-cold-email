@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { ExternalLink, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import type { RankedPerson } from "@/lib/types";
-import { Initials, MATCH_LABEL, TINT, confidenceWords, isStrong, matchType } from "./ui";
+import { EmailLabel, EmailProvenance, Initials, MATCH_LABEL, TINT, isStrong, matchType } from "./ui";
 
 const ordinal = (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
 
@@ -92,20 +92,25 @@ export function PersonDrawer({ rp, rank, onClose, onDraft }: { rp: RankedPerson;
             {p.email ? (
               <div className="border-t border-line pt-3">
                 <p className="text-sm leading-relaxed text-muted">
-                  {s.domain} receives mail through {p.email.mxProvider}. Addresses are guessed from the patterns founders use most, then ranked.{" "}
-                  {p.email.best.status === "unverified" ? "The mailbox check couldn't run from this network, so the top address is a best guess." : `Mailbox check: ${p.email.best.status}.`}
+                  {p.email.best.status === "published"
+                    ? "This address was published by the founder or their company. It is listed first."
+                    : p.email.best.status === "pattern_confirmed"
+                      ? `A co-founder's published address shows how ${s.domain} builds addresses, so this one follows that pattern.`
+                      : `${s.domain} receives mail through ${p.email.mxProvider}. No published address was found, so these are guesses from the patterns founders use most.`}
                 </p>
-                <table className="mt-3 w-full text-sm">
-                  <tbody>
-                    {p.email.candidates.slice(0, 5).map((c, i) => (
-                      <tr key={c.email} className="border-t border-line">
-                        <td className={`py-2 ${i === 0 ? "font-medium text-ink" : "text-muted"}`}>{c.email}</td>
-                        <td className="py-2 text-xs text-muted">{c.pattern}</td>
-                        <td className="py-2 text-right text-xs text-muted">{Math.round(c.confidence * 100)}%{i === 0 ? `, ${confidenceWords(c.confidence)}` : ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <ul className="mt-3 text-sm">
+                  {p.email.candidates.slice(0, 5).map((c, i) => (
+                    <li key={c.email} className="border-t border-line py-2.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className={i === 0 ? "font-medium text-ink" : "text-muted"}>{c.email}</span>
+                        <EmailLabel c={c} />
+                      </div>
+                      {(i === 0 || c.status === "published" || c.status === "pattern_confirmed") && (
+                        <p className="mt-1 text-xs leading-relaxed text-muted"><EmailProvenance c={c} domain={s.domain} /></p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : <p className="border-t border-line pt-3 text-sm text-muted">No address could be guessed for this domain.</p>}
           </section>

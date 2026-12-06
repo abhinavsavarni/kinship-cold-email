@@ -12,6 +12,12 @@
  *      probed first to detect catch-all domains, where RCPT always says yes and gives no signal.
  *      Needs outbound port 25, which most home ISPs and clouds block, so it's off by default.
  *   4. Score: confidence = pattern prior x domain signal x SMTP result.
+ *   5. Merge published addresses from data/published-emails.json: addresses a founder or their company
+ *      published themselves (contact pages, GitHub commit metadata, personal sites), each with its source
+ *      URL. These rank first ("published"). One published address on a domain fixes that domain's
+ *      pattern, so the other founders there get a "pattern_confirmed" address: more likely than a prior,
+ *      but never called verified.
+ *   6. Measure the plain pattern guesser against the published addresses (top-1 and top-3 hit rate).
  *
  * Usage: node scripts/find-emails.mjs [--smtp] [--out data/founder-emails.json]
  */
@@ -42,7 +48,27 @@ const PATTERN_PRIOR = {
   "{last}.{first}": 0.02,
 };
 
+// Patterns the guesser doesn't try, but which a published address can reveal (e.g. nithin.k@zerodha.com).
+const EXTRA_PATTERNS = ["{first}.{l}", "{f}{l}", "{last}{f}", "{first}-{last}", "{last}{first}", "{f}{last}{l}"];
+
 const clean = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z]/g, "");
+const nameParts = (fullName) => {
+  const parts = fullName.trim().split(/\s+/).map(clean).filter(Boolean);
+  return { first: parts[0], last: parts.length > 1 ? parts[parts.length - 1] : "" };
+};
+const fill = (pat, { first, last }) => pat
+  .replace("{first}", first).replace("{last}", last).replace("{f}", first[0]).replace("{l}", last[0] ?? "");
+
+/** Which name pattern a published address follows, or null if it isn't built from the name. */
+export function patternOf(email, fullName) {
+  const local = email.split("@")[0].toLowerCase();
+  const n = nameParts(fullName);
+  for (const pat of [...Object.keys(PATTERN_PRIOR), ...EXTRA_PATTERNS]) {
+    if (!n.last && /last|\{l\}/.test(pat)) continue;
+    if (fill(pat, n) === local) return pat;
+  }
+  return null;
+}
 
 export function candidates(fullName, domain) {
   const parts = fullName.trim().split(/\s+/).map(clean).filter(Boolean);
@@ -104,8 +130,13 @@ function smtpProbe(host, emails, timeoutMs = 8000) {
   });
 }
 
+const PUBLISHED_FILE = path.resolve(here, "../data/published-emails.json");
+const published = fs.existsSync(PUBLISHED_FILE) ? JSON.parse(fs.readFileSync(PUBLISHED_FILE, "utf8")).addresses : [];
+const RANK = { published: 0, pattern_confirmed: 1 };
+
 async function main() {
   const results = [];
+  const hits = { checked: 0, top1: 0, top3: 0, any: 0, misses: [] };
   for (const s of startups) {
     const mx = await mxFor(s.domain);
     const prov = provider(mx);
@@ -129,6 +160,40 @@ async function main() {
         }
         return { ...c, confidence: Math.round(conf * 100) / 100, status };
       }).sort((a, b) => b.confidence - a.confidence);
+
+      // Published addresses for this founder rank first; work-domain ones ahead of personal or old ones.
+      const mine = published.filter((x) => x.startupId === s.id && x.founder === f.name);
+      const extra = mine.map((x) => {
+        const offDomain = !x.email.toLowerCase().endsWith(`@${s.domain}`);
+        return {
+          email: x.email.toLowerCase(), pattern: patternOf(x.email, f.name) ?? "published", prior: 0,
+          confidence: offDomain ? 0.9 : 0.97, status: "published",
+          source: x.source, sourceType: x.sourceType, foundOn: x.foundOn, ...(offDomain ? { offDomain: true } : {}),
+        };
+      }).sort((a, b) => b.confidence - a.confidence);
+
+      // Score the plain guesser against each published work-domain address, before merging.
+      for (const x of extra.filter((e) => !e.offDomain)) {
+        const order = cands.map((c) => c.email);
+        const at = order.indexOf(x.email);
+        hits.checked++;
+        if (at === 0) hits.top1++;
+        if (at >= 0 && at < 3) hits.top3++;
+        if (at >= 0) hits.any++; else hits.misses.push(`${x.email} (${x.pattern})`);
+      }
+
+      // No published address of their own: a colleague's published address at this domain fixes the pattern.
+      if (!extra.some((e) => !e.offDomain)) {
+        const peer = published.find((x) => x.startupId === s.id && x.founder !== f.name && x.email.toLowerCase().endsWith(`@${s.domain}`) && patternOf(x.email, x.founder));
+        if (peer) {
+          const pat = patternOf(peer.email, peer.founder);
+          const email = `${fill(pat, nameParts(f.name))}@${s.domain}`;
+          extra.push({ email, pattern: pat, prior: 0, confidence: 0.8, status: "pattern_confirmed", confirmedBy: { email: peer.email.toLowerCase(), founder: peer.founder, source: peer.source } });
+        }
+      }
+      const seen = new Set(extra.map((e) => e.email));
+      scored.splice(0, scored.length, ...extra, ...scored.filter((c) => !seen.has(c.email)));
+      scored.sort((a, b) => (RANK[a.status] ?? 2) - (RANK[b.status] ?? 2) || b.confidence - a.confidence);
       results.push({
         startupId: s.id, company: s.name, domain: s.domain, founder: f.name,
         mxProvider: prov, mxHosts: mx.slice(0, 2).map((m) => m.exchange), catchAll,
@@ -137,9 +202,22 @@ async function main() {
     }
     process.stdout.write(`${s.domain.padEnd(22)} ${prov}\n`);
   }
-  fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), smtpChecked: SMTP, results }, null, 2));
+  const count = (st) => results.filter((r) => r.best.status === st).length;
+  const stats = {
+    publishedFounders: count("published"),
+    publishedOnWorkDomain: results.filter((r) => r.best.status === "published" && !r.best.offDomain).length,
+    patternConfirmedFounders: count("pattern_confirmed"),
+    guessOnly: results.length - count("published") - count("pattern_confirmed"),
+    bySourceType: published.reduce((m, x) => ({ ...m, [x.sourceType]: (m[x.sourceType] ?? 0) + 1 }), {}),
+    guesserVsPublished: { checked: hits.checked, top1: hits.top1, top3: hits.top3, anyOf9: hits.any, misses: hits.misses },
+  };
+  fs.writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), smtpChecked: SMTP, stats, results }, null, 2));
   const withMx = results.filter((r) => r.mxHosts.length).length;
+  const pct = (n) => (hits.checked ? `${Math.round((n / hits.checked) * 100)}%` : "n/a");
   console.log(`\n${results.length} founders across ${startups.length} startups; ${withMx} on domains with working MX. Wrote ${path.relative(process.cwd(), OUT)}`);
+  console.log(`Published: ${stats.publishedFounders} founders (${stats.publishedOnWorkDomain} on the work domain). Pattern confirmed: ${stats.patternConfirmedFounders}. Guess only: ${stats.guessOnly}.`);
+  console.log(`Pattern guesser vs ${hits.checked} published work addresses: top-1 ${hits.top1} (${pct(hits.top1)}), top-3 ${hits.top3} (${pct(hits.top3)}), anywhere in 9 ${hits.any} (${pct(hits.any)}).`);
+  if (hits.misses.length) console.log(`Missed entirely: ${hits.misses.join(", ")}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -1,5 +1,5 @@
 import { people } from "./data";
-import { SECTOR_KEYWORDS, SKILL_SECTOR, canonicalCity, canonicalSchools, norm, schoolFamily } from "./normalize";
+import { SECTOR_KEYWORDS, SKILL_SECTOR, canonicalCity, canonicalCompany, canonicalSchools, norm, schoolFamily } from "./normalize";
 import type { MatchReason, Person, Profile, RankedPerson } from "./types";
 
 /**
@@ -17,8 +17,8 @@ export const WEIGHTS = {
   city: 5,           // same city
 } as const;
 
-const sameCompany = (a: string, b: string) => {
-  const x = norm(a), y = norm(b);
+export const sameCompany = (a: string, b: string) => {
+  const x = norm(canonicalCompany(a)), y = norm(canonicalCompany(b));
   if (!x || !y) return false;
   return x === y || (x.length > 3 && y.length > 3 && (x.startsWith(y + " ") || y.startsWith(x + " ")));
 };
@@ -77,9 +77,25 @@ export function scorePerson(profile: Profile, person: Person, interestSectors = 
   return { person, score: reasons.reduce((s, r) => s + r.weight, 0), reasons };
 }
 
+const STRONG_KINDS = new Set<MatchReason["kind"]>(["school", "company", "alumni"]);
+const strongCount = (r: RankedPerson) => r.reasons.filter((x) => STRONG_KINDS.has(x.kind)).length;
+const hasPublished = (r: RankedPerson) => (r.person.email?.best.status === "published" ? 1 : 0);
+const isCeo = (r: RankedPerson) => (/\bCEO\b/.test(r.person.role) ? 1 : 0);
+
+/**
+ * Score first (weights above are unchanged). Co-founders often tie, so ties break the same way every
+ * time: more strong reasons, then a published email, then the CEO, then startup and founder name.
+ */
+export function compareRanked(a: RankedPerson, b: RankedPerson) {
+  return b.score - a.score
+    || strongCount(b) - strongCount(a)
+    || hasPublished(b) - hasPublished(a)
+    || isCeo(b) - isCeo(a)
+    || a.person.startup.name.localeCompare(b.person.startup.name)
+    || a.person.name.localeCompare(b.person.name);
+}
+
 export function rankPeople(profile: Profile): RankedPerson[] {
   const sectors = userInterestSectors(profile);
-  return people
-    .map((p) => scorePerson(profile, p, sectors))
-    .sort((a, b) => b.score - a.score || a.person.startup.name.localeCompare(b.person.startup.name));
+  return people.map((p) => scorePerson(profile, p, sectors)).sort(compareRanked);
 }

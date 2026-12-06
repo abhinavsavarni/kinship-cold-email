@@ -163,6 +163,19 @@ export const canonicalCity = (c: string) => CITY_ALIASES[c] ?? c;
 
 export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+/** Different spellings of the same employer, keyed by norm(). The value is the name the data uses. */
+const COMPANY_ALIASES: Record<string, string> = {
+  "bcg": "Boston Consulting Group", "the boston consulting group": "Boston Consulting Group",
+  "jpmorgan": "J.P. Morgan", "jp morgan": "J.P. Morgan", "j p morgan": "J.P. Morgan", "jpmorgan chase": "J.P. Morgan",
+  "facebook": "Meta", "meta platforms": "Meta",
+  "uidai aadhaar": "UIDAI", "aadhaar": "UIDAI",
+  "nomura international": "Nomura",
+  "citibank": "Citi", "citigroup": "Citi",
+  "msr": "Microsoft Research",
+  "ather": "Ather Energy",
+};
+export const canonicalCompany = (c: string) => COMPANY_ALIASES[norm(c)] ?? c.trim();
+
 /** Words that mark a line as a job title rather than a person's name. */
 export const ROLE_WORDS = /\b(intern|internship|engineer|engineering|developer|analyst|manager|associate|lead|founder|co-founder|consultant|designer|scientist|researcher|architect|specialist|executive|officer|head|director|student|graduate|trainee|fellow|sde|programmer|administrator)\b/i;
 /** Words that mark a line as an organisation (or a CV heading) rather than a person's name. */

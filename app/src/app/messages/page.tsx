@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Copy, ExternalLink, Loader2, Paperclip, Pencil, RefreshCw } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useDrafter } from "@/lib/useDrafter";
-import { Empty, PageHeader, TINT, confidenceWords, matchType } from "@/components/ui";
+import { EmailLabel, EmailProvenance, Empty, PageHeader, TINT, matchType } from "@/components/ui";
 import type { MatchReason } from "@/lib/types";
 import { useStatus } from "@/components/Shell";
 import { personById } from "@/lib/clientData";
@@ -69,7 +69,6 @@ function MessagesInner() {
 
   const edit = (patch: Partial<typeof d>) => d && saveDraft({ ...d, ...patch, updatedAt: new Date().toISOString() });
   const to = person?.email?.best.email ?? "";
-  const conf = person?.email?.best.confidence ?? 0;
 
   async function regen() {
     if (!activeId) return;
@@ -93,13 +92,16 @@ function MessagesInner() {
     } finally { setBusy(""); }
   }
 
-  // Safety: Gmail compose is addressed to the user's own email, never the founder's, during the assignment.
-  const gmail = d ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile?.email ?? "")}&su=${encodeURIComponent("[TEST] " + d.subject)}&body=${encodeURIComponent(`[Would go to ${to}]\n\n${d.body}`)}` : "#";
+  // Gmail compose is addressed only to a published (or mailbox-verified) address. A pattern guess is never
+  // filled in: the To field stays empty so the person types an address they have checked themselves.
+  const best = person?.email?.best;
+  const verifiedTo = best && (best.status === "published" || best.status === "valid") ? best.email : "";
+  const gmail = d ? `https://mail.google.com/mail/?view=cm&fs=1${verifiedTo ? `&to=${encodeURIComponent(verifiedTo)}` : ""}&su=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}` : "#";
 
   return (
     <div>
       <PageHeader title="Read each email before it goes."
-        sub="Edit anything. During the assignment every send goes to your own inbox, never to the founder." />
+        sub="Edit anything. Gmail opens addressed to the founder only when their address is published; otherwise you add it yourself." />
 
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         <div className="min-w-0">
@@ -137,7 +139,9 @@ function MessagesInner() {
               <article className="sheet px-6 py-6 md:px-10 md:py-9">
                 <dl className="grid grid-cols-[64px_1fr] items-baseline gap-y-2 border-b border-line pb-4 text-sm">
                   <dt className="text-muted">To</dt>
-                  <dd className="min-w-0 truncate">{person.name} <span className="text-muted">&lt;{to}&gt;</span></dd>
+                  <dd className="min-w-0 truncate">{person.name}{" "}
+                    {verifiedTo ? <span className="text-muted">&lt;{verifiedTo}&gt;</span>
+                      : <span className="text-muted">(no published address, you add it)</span>}</dd>
                   <dt className="text-muted"><label htmlFor="subject">Subject</label></dt>
                   <dd><input id="subject" className="w-full bg-transparent py-0.5 font-medium text-ink outline-none focus:underline focus:decoration-accent/40 focus:underline-offset-4" value={d.subject} onChange={(e) => edit({ subject: e.target.value })} /></dd>
                 </dl>
@@ -180,13 +184,21 @@ function MessagesInner() {
                 {status?.smtp ? (
                   <button className="btn-primary" onClick={sendTest} disabled={!!busy}>{busy === "send" && <Loader2 size={15} className="animate-spin" />} Send test to me</button>
                 ) : (
-                  <a className="btn-primary" href={gmail} target="_blank" rel="noreferrer">Open in Gmail, addressed to me <ExternalLink size={14} /></a>
+                  <a className="btn-primary" href={gmail} target="_blank" rel="noreferrer">
+                    {verifiedTo ? `Open in Gmail, addressed to ${person.name.split(" ")[0]}` : "Open in Gmail"} <ExternalLink size={14} /></a>
                 )}
                 <button className="btn-ghost" onClick={regen} disabled={!!busy}>{busy === "regen" ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={14} />} Rewrite</button>
                 <button className="btn-ghost" onClick={() => { navigator.clipboard.writeText(`Subject: ${d.subject}\n\n${d.body}`); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
                   {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}</button>
                 {!isSent(d.personId) && <button className="btn-quiet" onClick={() => setStage(d.personId, "Sent", "Marked as sent manually")}>Mark as sent</button>}
               </div>
+              {!status?.smtp && (
+                <p className="mt-2 text-xs text-muted">
+                  {verifiedTo
+                    ? <>Gmail opens addressed to {verifiedTo}, the address {person.name.split(" ")[0]} published.</>
+                    : <>No published address for {person.name.split(" ")[0]}, so the To field in Gmail is left empty. Add the address yourself once you&apos;ve checked it.</>}
+                </p>
+              )}
               {msg && <p role="status" className={`mt-3 text-sm ${msg.ok ? "text-good" : "text-red-700"}`}>{msg.text}</p>}
             </div>
 
@@ -225,7 +237,12 @@ function MessagesInner() {
               </section>
               <section>
                 <h2 className="mb-2 font-serif text-[1.1rem]">The address</h2>
-                <p className="leading-snug text-muted">{Math.round(conf * 100)}% pattern confidence, {confidenceWords(conf)}. {person.email?.best.status === "valid" ? "The mailbox was verified." : "Not mailbox-verified."}</p>
+                {person.email ? (
+                  <>
+                    <p className="flex flex-wrap items-center gap-2"><span className="text-ink">{person.email.best.email}</span> <EmailLabel c={person.email.best} /></p>
+                    <p className="mt-1 leading-snug text-muted"><EmailProvenance c={person.email.best} domain={person.startup.domain} /></p>
+                  </>
+                ) : <p className="leading-snug text-muted">No address found for this founder.</p>}
               </section>
             </aside>
           </div>

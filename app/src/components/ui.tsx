@@ -1,7 +1,7 @@
 "use client";
 import { X } from "lucide-react";
 import { useState } from "react";
-import type { EmailInfo, MatchReason } from "@/lib/types";
+import type { EmailCandidate, EmailInfo, MatchReason } from "@/lib/types";
 
 /** Page headline: a sentence that says where you stand, set in the serif. */
 export function PageHeader({ title, sub, children }: { title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
@@ -64,13 +64,47 @@ export function confidenceWords(c: number) {
   return c >= 0.5 ? "likely" : c >= 0.15 ? "possible" : "a long shot";
 }
 
-export function EmailBadge({ info }: { info: EmailInfo | null }) {
+const SOURCE_LABEL: Record<string, string> = {
+  github: "GitHub commit metadata", "github-profile": "their public GitHub profile", "company-site": "the company's website",
+  "personal-site": "their own website", press: "a press release", filing: "a public filing", talk: "talk slides",
+  podcast: "podcast show notes", social: "their own public post", hn: "their Hacker News profile or comments",
+  "app-store": "the company's app store listing",
+};
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+
+/** Short label for how sure we are of an address. Published beats everything; guesses say so. */
+export function emailLabel(c: EmailCandidate) {
+  return c.status === "published" ? "Published" : c.status === "pattern_confirmed" ? "Pattern confirmed"
+    : c.status === "valid" ? "Mailbox verified" : "Pattern guess";
+}
+
+export function EmailLabel({ c }: { c: EmailCandidate }) {
+  const cls = c.status === "published" || c.status === "valid" ? "bg-[#e3efe8] text-good font-medium"
+    : c.status === "pattern_confirmed" ? "bg-wash text-ink" : "bg-transparent text-muted";
+  return <span className={`inline-flex rounded-[4px] px-1.5 py-0.5 text-xs ${cls}`}>{emailLabel(c)}</span>;
+}
+
+/** One or two sentences on where an address comes from, with the source as a real link. */
+export function EmailProvenance({ c, domain }: { c: EmailCandidate; domain: string }) {
+  if (c.status === "published") return (
+    <>Published on {SOURCE_LABEL[c.sourceType ?? ""] ?? "a public page"}{c.source && <> (<a href={c.source} target="_blank" rel="noreferrer" className="link">{host(c.source)}</a>)</>}
+      {c.foundOn && <>, found {new Date(c.foundOn).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</>}.
+      {c.offDomain && <> <span className="text-warn">Not a {domain} work address:</span> it may be personal or from an earlier company.</>}</>
+  );
+  if (c.status === "pattern_confirmed" && c.confirmedBy) return (
+    <>Built from the pattern of {c.confirmedBy.email}, which {c.confirmedBy.founder} published (<a href={c.confirmedBy.source} target="_blank" rel="noreferrer" className="link">{host(c.confirmedBy.source)}</a>). Likely, but this address itself isn&apos;t published or verified.</>
+  );
+  if (c.status === "valid") return <>The mail server accepted this mailbox.</>;
+  return <>{Math.round(c.confidence * 100)}% from how often founders use this pattern ({confidenceWords(c.confidence)}). Not published or verified.</>;
+}
+
+export function EmailBadge({ info, domain }: { info: EmailInfo | null; domain: string }) {
   if (!info) return <span className="text-xs text-muted">No email found</span>;
   const b = info.best;
   return (
-    <span className="text-xs" title={`${b.status}, ${Math.round(b.confidence * 100)}% pattern confidence, mail on ${info.mxProvider}`}>
-      <span className="text-ink">{b.email}</span>{" "}
-      <span className={b.status === "valid" ? "text-good" : "text-muted"}>({b.status === "valid" ? "verified" : `${Math.round(b.confidence * 100)}%, ${confidenceWords(b.confidence)}`})</span>
+    <span className="text-xs">
+      <span className="text-ink">{b.email}</span> <EmailLabel c={b} />
+      {b.offDomain && <span className="text-warn"> not the {domain} address</span>}
     </span>
   );
 }

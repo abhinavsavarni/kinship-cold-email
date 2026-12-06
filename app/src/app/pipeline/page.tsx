@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { STAGE_ORDER, useStore } from "@/lib/store";
 import { personById } from "@/lib/clientData";
-import { Empty, PageHeader } from "@/components/ui";
+import { Empty, PageHeader, emailLabel } from "@/components/ui";
 import type { Stage } from "@/lib/types";
 
 export default function PipelinePage() {
@@ -13,10 +13,10 @@ export default function PipelinePage() {
   const due = entries.filter((e) => e.stage === "Sent" && e.followUpOn && e.followUpOn <= today).length;
 
   function exportCsv() {
-    const rows = [["Founder", "Startup", "Email", "Stage", "Last update", "Follow up on", "Note"]];
+    const rows = [["Founder", "Startup", "Email", "Email status", "Stage", "Last update", "Follow up on", "Note"]];
     for (const e of entries) {
       const p = personById(e.personId);
-      rows.push([p?.name ?? e.personId, p?.startup.name ?? "", p?.email?.best.email ?? "", e.stage, e.history.at(-1)?.at ?? "", e.followUpOn ?? "", e.note ?? ""]);
+      rows.push([p?.name ?? e.personId, p?.startup.name ?? "", p?.email?.best.email ?? "", p?.email ? emailLabel(p.email.best) : "", e.stage, e.history.at(-1)?.at ?? "", e.followUpOn ?? "", e.note ?? ""]);
     }
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");

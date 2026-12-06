@@ -1,0 +1,285 @@
+{
+ "note": "Founder addresses found on public pages, each with the exact page it was found on. Hand-checked; see scripts/find-emails.mjs.",
+ "addresses": [
+  {
+   "startupId": "zerodha",
+   "founder": "Nithin Kamath",
+   "email": "nithin.k@zerodha.com",
+   "source": "https://zerodha.com/contact/",
+   "sourceType": "company-site",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "zerodha",
+   "founder": "Nikhil Kamath",
+   "email": "nikhil.k@zerodha.com",
+   "source": "https://zerodha.com/contact/",
+   "sourceType": "company-site",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "razorpay",
+   "founder": "Shashank Kumar",
+   "email": "shashank@razorpay.com",
+   "source": "https://news.ycombinator.com/user?id=shk",
+   "sourceType": "hn",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "postman",
+   "founder": "Abhijit Kane",
+   "email": "abhijit@postman.com",
+   "source": "https://github.com/postmanlabs/postman-app-support/commit/b0fd20482203e70e7e19a0d35a047d7ef5bfe963",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "postman",
+   "founder": "Ankit Sobti",
+   "email": "ankit@postman.com",
+   "source": "https://github.com/sobtiankit",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "postman",
+   "founder": "Abhinav Asthana",
+   "email": "abhinav@getpostman.com",
+   "source": "https://news.ycombinator.com/item?id=9686354",
+   "sourceType": "hn",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "composio",
+   "founder": "Karan Vaidya",
+   "email": "karan@composio.dev",
+   "source": "https://github.com/ComposioHQ/composio/commit/6147c3a781458bc4a4ed4dc56979c7f240b88427",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "hasura",
+   "founder": "Tanmai Gopal",
+   "email": "tanmaig@hasura.io",
+   "source": "https://github.com/coco98/random-stuff/commit/a2a1885c22f460c6ab0a0df24fce7cf64dbc13bb",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "hasura",
+   "founder": "Rajoshi Ghosh",
+   "email": "rajoshi@hasura.io",
+   "source": "https://github.com/rajoshighosh/chadgpt-confidently-wrong-ai/commit/948a1ab1d0141308e5b84a0a5a09b069e37e4782",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "browserstack",
+   "founder": "Nakul Aggarwal",
+   "email": "nakula@gmail.com",
+   "source": "https://github.com/browserstack/browserstack-bitrise-xcui-step/commit/5fe50f0a9c30d0583a614b48c3733f1353417ea5",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "jar",
+   "founder": "Misbah Ashraf",
+   "email": "misbah.ashraf786@gmail.com",
+   "source": "https://github.com/Misbah6317",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "unacademy",
+   "founder": "Gaurav Munjal",
+   "email": "gaurav@unacademy.com",
+   "source": "https://www.businesstoday.in/latest/corporate/story/painful-to-see-talented-people-leave-us-unacademys-gaurav-munjal-laments-sacking-350-employees-352154-2022-11-08",
+   "sourceType": "press",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "atlan",
+   "founder": "Prukalpa Sankar",
+   "email": "p@atlan.com",
+   "source": "https://prukalpa.com/",
+   "sourceType": "personal-site",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "ather",
+   "founder": "Tarun Mehta",
+   "email": "tarun.m@atherenergy.com",
+   "source": "https://www.un.org/sites/un2.un.org/files/corporate_energy_compact_-_ather_energy_india_-_2022.pdf",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "pixxel",
+   "founder": "Awais Ahmed",
+   "email": "awais@pixxel.co.in",
+   "source": "https://spacenews.com/pixxel-partners-with-major-global-mining-company-rio-tinto-to-investigate-benefits-of-hyperspectral-satellite-technology/",
+   "sourceType": "press",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "pixxel",
+   "founder": "Kshitij Khandelwal",
+   "email": "mail@kshitijkhandelwal.com",
+   "source": "https://kshitijkhandelwal.com/",
+   "sourceType": "personal-site",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "agnikul",
+   "founder": "Srinath Ravichandran",
+   "email": "srinath@agnikul.in",
+   "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "agnikul",
+   "founder": "Moin SPM",
+   "email": "moin@agnikul.in",
+   "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "pocket-fm",
+   "founder": "Prateek Dixit",
+   "email": "prateek@pocketfm.com",
+   "source": "https://play.google.com/store/apps/details?id=com.radio.pocketfm",
+   "sourceType": "app-store",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "vedantu",
+   "founder": "Pulkit Jain",
+   "email": "pulkitsir@vedantu.com",
+   "source": "https://t.me/s/v_vap?before=154",
+   "sourceType": "social",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "swiggy",
+   "founder": "Sriharsha Majety",
+   "email": "harsha@swiggy.in",
+   "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "swiggy",
+   "founder": "Nandan Reddy",
+   "email": "nandan@swiggy.in",
+   "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "swiggy",
+   "founder": "Rahul Jaimini",
+   "email": "rahul@swiggy.in",
+   "source": "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/Series-I-DoA-to-SSA_Second.pdf",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "scaler",
+   "founder": "Abhimanyu Saxena",
+   "email": "abhimanyu@interviewbit.com",
+   "source": "https://github.com/abhimanyusaxena",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "skyroot",
+   "founder": "Pawan Kumar Chandana",
+   "email": "pawan@skyroot.in",
+   "source": "https://www.inspace.gov.in/sys_attachment.do?sys_id=9edfb79487451250d66165350cbb3529",
+   "sourceType": "filing",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "razorpay",
+   "founder": "Shashank Kumar",
+   "email": "shashankkumar.me@gmail.com",
+   "source": "https://github.com/shashankkumar",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "razorpay",
+   "founder": "Harshil Mathur",
+   "email": "harshilmathur@gmail.com",
+   "source": "https://github.com/harshilmathur",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "postman",
+   "founder": "Abhijit Kane",
+   "email": "abhijitkane@gmail.com",
+   "source": "https://github.com/abhijitkane",
+   "sourceType": "github-profile",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "postman",
+   "founder": "Abhinav Asthana",
+   "email": "rickyast@gmail.com",
+   "source": "https://github.com/a85/File-Sorter/commit/e53a25ae317377a36818e98243eb7f88c262c2ee",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "sarvam-ai",
+   "founder": "Pratyush Kumar",
+   "email": "pratyush@sarvam.ai",
+   "source": "https://github.com/PeoplePlusAI/adbhut-india/commit/d1398ed38f6d1d5bd8837c7b8a28a462404da911",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "emergent",
+   "founder": "Madhav Jha",
+   "email": "madhav@emergent.sh",
+   "source": "https://github.com/maddyonline/lumiere-cinema-ticketing/commit/18e98f8272f3cedbed8ac97da22b351e1c732058",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "razorpay",
+   "founder": "Harshil Mathur",
+   "email": "harshil@razorpay.com",
+   "source": "https://github.com/harshilmathur/fablex/commit/0890cc983564596612dda5909330899d37cab389",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "atlan",
+   "founder": "Varun Banka",
+   "email": "varun@atlan.com",
+   "source": "https://github.com/atlanhq/argopm/commit/bcb776a4e5cc6cf22df231cdf610f982f7c75b16",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "unacademy",
+   "founder": "Hemesh Singh",
+   "email": "hemesh@unacademy.com",
+   "source": "https://github.com/Unacademy/product-bugs/commit/aec201443b4b6e96b3043c8f8b7bc179c4c35816",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  },
+  {
+   "startupId": "scaler",
+   "founder": "Abhimanyu Saxena",
+   "email": "abhimanyu@scaler.com",
+   "source": "https://github.com/Princekumar7999/chess-r/commit/971ab5aa90914c641fef488974cbaad885bec798",
+   "sourceType": "github",
+   "foundOn": "2026-12-06"
+  }
+ ]
+}

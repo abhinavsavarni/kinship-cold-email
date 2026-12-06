@@ -3,6 +3,8 @@ export type Founder = {
   role: string;
   education: string[];
   previous: string[];
+  /** Sources for facts added after the startup-level sources, e.g. a past employer from a company bio. */
+  sources?: string[];
 };
 
 export type Startup = {
@@ -17,6 +19,8 @@ export type Startup = {
   why: string;
   founders: Founder[];
   sources: string[];
+  /** Earlier names of this same company (Zepto was KiranaKart). Never a "previous employer". */
+  formerNames?: string[];
 };
 
 export type EmailCandidate = {
@@ -24,7 +28,15 @@ export type EmailCandidate = {
   pattern: string;
   prior: number;
   confidence: number;
-  status: "unverified" | "valid" | "invalid" | "catch_all" | "no_mx";
+  status: "published" | "pattern_confirmed" | "unverified" | "valid" | "invalid" | "catch_all" | "no_mx";
+  /** For "published": where the founder or their company published it, and when we found it. */
+  source?: string;
+  sourceType?: string;
+  foundOn?: string;
+  /** Published, but not on the startup's domain (a personal address or an earlier company). */
+  offDomain?: boolean;
+  /** For "pattern_confirmed": the published colleague address that fixed the domain's pattern. */
+  confirmedBy?: { email: string; founder: string; source: string };
 };
 
 export type EmailInfo = {
