@@ -109,7 +109,7 @@ function MessagesInner() {
             <input className="input mb-3" value={d.subject} onChange={(e) => edit({ subject: e.target.value })} />
             <label className="label">Body</label>
             <textarea className="input h-80 leading-relaxed" value={d.body} onChange={(e) => edit({ body: e.target.value })} />
-            {profile?.cvFileName && <p className="mt-2 text-xs text-muted">📎 {profile.cvFileName} will be attached</p>}
+            {profile?.cvFileName && (status?.smtp ? <p className="mt-2 text-xs text-muted">📎 {profile.cvFileName} will be attached</p> : <p className="mt-2 text-xs text-muted">Attach {profile.cvFileName} in Gmail before sending.</p>)}
 
             <div className="mt-4 rounded-lg bg-bg p-3 text-xs">
               <div className="mb-1 flex items-center gap-1.5 font-medium"><ShieldCheck size={14} className="text-good" /> Grounded in these facts</div>
