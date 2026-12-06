@@ -16,10 +16,10 @@
 - After upload the free tier is behind a paywall, so I studied the remaining screens from what each page rendered.
 
 **What I built.** Kinship is a Next.js web app with five screens:
-1. **Onboarding:** upload a PDF CV (or paste text, or "Try a sample CV"), answer three questions, then **check and edit the extracted facts** before anything is generated.
-2. **People:** every founder in the database ranked against you, with connection chips, a one-line reason, filters (sector, city, search) and multi-select → *Generate emails*.
+1. **Onboarding:** upload a PDF CV (or paste text, or "Try a sample CV", or "See a demo" for a ready-made profile with example drafts), answer three questions, then **check and edit the extracted facts** before anything is generated.
+2. **People:** every founder in the database ranked against you, with connection chips, a one-line reason, filters (sector, city, search) and multi-select → *Draft emails*.
 3. **Profile drawer:** founder background (education, past companies), a "Why you two" breakdown with the points each reason adds, the company card (what it does, why it's on my list, sources), and ranked email candidates with confidence.
-4. **Messages:** an editable draft, with the facts it is grounded in shown underneath. Regenerate, copy, **Send test to me** (SMTP) or **Open in Gmail (to me)**, and *Mark as sent*.
+4. **Messages:** the draft set as a letter, with the facts it rests on in the margin; pointing at a fact highlights the sentence that uses it, and Edit switches to an editable text box. Rewrite, copy, **Send test to me** (SMTP) or **Open in Gmail (to me)**, and *Mark as sent*.
 5. **Pipeline + Dashboard:** a six-stage board (To contact → Drafted → Sent → Replied → Meeting booked → Closed), automatic stage changes on draft and send, 5-day follow-up reminders, notes, CSV export, and a funnel dashboard with "best people to contact next".
 
 **From a minimal brief to a product.** I ordered the work by the evaluation criteria. First a flow that runs end to end on real data. Then credible founder data and an email method. Then frugality and engineering. UI polish came last. Every AI step has a deterministic fallback, so the hosted demo works even with no model running.
@@ -91,14 +91,25 @@ Facts are canonicalised before comparison: "Indian Institute of Technology, Bomb
   - every capitalised name appears in the input (blocks invented schools or companies)
   - it doesn't name the recipient in the third person (a common small-model failure)
   - it is 6–40 words with no banned clichés ("passionate", "synergy", "excited to connect"…)
-- The UI shows **"Grounded in these facts"** under every draft and labels it *Written with local LLM* or *Template*.
+- The UI shows the facts each draft rests on beside the letter, and a "How it was written" note says whether it came from the template, from a local model, or is an example draft from the demo.
 - Nothing is sent without the user reading and editing it.
+
+## Design and interface
+
+The interface follows a short design brief ([notes/design-direction.md](notes/design-direction.md)): one ink-blue accent kept for actions and selection, Newsreader for headlines and the letter, and Public Sans for the rest. These parts carry most of the experience:
+
+- **Match colours.** Three muted tints show what you share with a founder: college, company, or interest (sector, skill or city). They appear only on the People chips, the drawer's "What you share" rows and the letter highlights, with a key above the People table. Every tint passes WCAG AA contrast.
+- **Letter linked to its facts.** On Messages the facts sit in the margin beside the letter. Pointing at a fact, or tabbing to it, highlights the sentence that uses it, and clicking a sentence highlights its fact. Editing a sentence drops its highlight instead of showing a stale one.
+- **Onboarding.** The first step sits on a deep ink background with the upload area as a white sheet. The later steps and the rest of the app stay light.
+- **Finding your people.** After onboarding, a 2.5-second sequence shows the CV facts one at a time, a count rising to the real number of matching founders, and real founder names next to each fact. It plays once per profile, any key skips it, and with reduced motion it shows the final state for a second without animating.
+- **See a demo.** Loads a sample profile with eight example drafts and a small pipeline, so a reviewer can try the whole flow without a CV. A line on every page says it is a demo, and a real onboarding replaces it completely.
+- **Keyboard and screen readers.** Everything that responds to hover also responds to keyboard focus, and nothing is shown only on hover.
 
 ## Tools and AI used
 
 - **Coding:** Claude Code (Anthropic's agentic coding tool) as a pair programmer, for scaffolding, components and refactors, with me directing the product decisions, data curation and testing. I can walk through every line.
 - **Runtime model:** **Qwen2.5-3B-Instruct** (Apache-2.0) through **Ollama**, running locally on an 8 GB MacBook. It uses JSON mode, takes about 2–4 s per draft, and needs no API keys and no per-token cost. It is swappable through `OLLAMA_MODEL` (for example `llama3.2:3b`, or `qwen2.5:7b` on a bigger machine).
-- **Demo drafts:** the eight drafts behind *See a demo* are examples whose two flexible sentences I wrote with Claude to show the format; they pass the same grounding checks (`validate()`) as live output and are labelled as examples in the app, while live drafts come from the template or a local model.
+- **Demo drafts:** the eight drafts behind "See a demo" are examples. I wrote their two flexible sentences with Claude to show the format, and each one passes the same grounding checks (`validate()`) as live model output. The app labels them as examples; live drafts come from the template or a local model.
 - **Free and open-source libraries:** Next.js 15 / React 19, Tailwind CSS 4, `unpdf` (pdf.js) for CV parsing, `nodemailer` for SMTP, `idb-keyval` for storing the CV in the browser, `lucide-react` icons, and Node's built-in `dns`/`net` for email verification.
 - **Free services:** Gmail SMTP with an app password for test sends, and DNS for MX checks.
 
