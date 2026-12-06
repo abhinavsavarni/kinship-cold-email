@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { ExternalLink, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import type { RankedPerson } from "@/lib/types";
-import { Initials, confidenceWords, isStrong } from "./ui";
+import { Initials, MATCH_LABEL, TINT, confidenceWords, isStrong, matchType } from "./ui";
 
 const ordinal = (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
 
@@ -50,7 +50,11 @@ export function PersonDrawer({ rp, rank, onClose, onDraft }: { rp: RankedPerson;
                 <tbody>
                   {rp.reasons.map((r) => (
                     <tr key={r.kind + r.label} className="border-t border-line">
-                      <td className={`py-2.5 pr-3 ${isStrong(r) ? "text-ink" : "text-muted"}`}>{r.detail}</td>
+                      <td className="py-2.5 pr-3">
+                        <span className={`block border-l-2 pl-2.5 ${TINT[matchType(r.kind)].rule} ${isStrong(r) ? "text-ink" : "text-muted"}`}>
+                          <span className={`mr-1.5 text-xs font-medium ${TINT[matchType(r.kind)].text}`}>{MATCH_LABEL[matchType(r.kind)]}</span>{r.detail}
+                        </span>
+                      </td>
                       <td className="w-12 py-2.5 text-right text-xs text-muted">+{r.weight}</td>
                     </tr>
                   ))}

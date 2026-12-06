@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { useStore } from "@/lib/store";
 
 const NAV = [
@@ -24,11 +25,26 @@ export function Wordmark() {
   return <Link href="/dashboard" className="font-serif text-[1.45rem] leading-none text-ink">Kinship</Link>;
 }
 
+/** Thin line shown on every page while the demo profile is loaded. Dismissing hides it for this browser session. */
+function DemoBanner() {
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => { setHidden(sessionStorage.getItem("kinship:demo-banner") === "off"); }, []);
+  if (hidden) return null;
+  return (
+    <div role="region" aria-label="Demo notice" className="border-b border-line bg-panel text-[13px] text-muted">
+      <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-4 py-1.5 md:px-8">
+        <p className="flex-1">You&apos;re viewing a demo profile with example drafts. <Link href="/onboarding" className="link">Upload your own CV</Link></p>
+        <button type="button" aria-label="Dismiss demo notice" className="text-muted hover:text-ink"
+          onClick={() => { sessionStorage.setItem("kinship:demo-banner", "off"); setHidden(true); }}><X size={14} /></button>
+      </div>
+    </div>
+  );
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
-  const { ready, profile, drafts } = useStore();
-  const status = useStatus();
+  const { ready, profile, drafts, demo } = useStore();
   const onboarding = path === "/" || path.startsWith("/onboarding");
 
   useEffect(() => {
@@ -41,6 +57,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
+      {demo && <DemoBanner />}
       <header className="sticky top-0 z-30 border-b border-line bg-bg/92 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-5 px-4 md:gap-8 md:px-8">
           <Wordmark />
@@ -56,15 +73,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
-          <div className="ml-auto hidden items-center gap-4 text-xs text-muted min-[1400px]:flex">
-            <span title="Drafts are written on this computer. Nothing is sent to an AI service.">
-              {status?.llm ? <>Writing with <span className="text-ink">{status.llm}</span> on this machine</> : "Writing from templates"}
-            </span>
-            <span className="h-3 w-px bg-line" />
-            <span title="During the assignment, every send goes to your own inbox.">
-              {status?.smtp ? <>Test sends go to <span className="text-ink">{status.testRecipient}</span></> : "Sends open in Gmail, addressed to you"}
-            </span>
-          </div>
         </div>
       </header>
       <main className="mx-auto max-w-[1240px] px-4 pb-20 pt-8 md:px-8 md:pt-10">{ready ? children : null}</main>

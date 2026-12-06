@@ -4,7 +4,7 @@ Upload your CV and Kinship finds founders of Indian startups you have something 
 
 Built for the Proofr founding full-stack internship assignment (reference: mpped.com). **Open-source models only, no API keys, $0 to run.**
 
-**Live demo: https://kinship-khaki.vercel.app** (click *Try a sample CV*). The hosted version runs in template mode with a Gmail-compose fallback; run it locally with Ollama for LLM-written lines and real test sends.
+**Live demo: https://kinship-khaki.vercel.app** (click *Try a sample CV*, or *See a demo* for a ready-made profile with drafts and a pipeline). The hosted version runs in template mode with a Gmail-compose fallback; run it locally with Ollama for LLM-written lines and real test sends. The demo's drafts are examples written with Claude to show the format and checked by the same grounding rules; live drafts come from the template or a local model.
 
 - **Methodology:** [METHODOLOGY.md](METHODOLOGY.md)
 - **Startup database:** [app/data/startups.json](app/data/startups.json), 46 startups, 101 founders, hand-curated from public sources

@@ -1,0 +1,333 @@
+{
+ "profile": {
+  "name": "Arjun Mehta",
+  "email": "arjun.mehta.sample@example.com",
+  "headline": "a 2025 Computer Science graduate from IIT Bombay",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Razorpay",
+   "Zepto",
+   "Goldman Sachs"
+  ],
+  "skills": [
+   "Python",
+   "Go",
+   "TypeScript",
+   "React",
+   "Next.js",
+   "PostgreSQL",
+   "Docker",
+   "LLM fine-tuning",
+   "RAG",
+   "Product analytics",
+   "React Native",
+   "LLM"
+  ],
+  "interests": [
+   "AI",
+   "Fintech",
+   "Developer tools",
+   "Quick commerce",
+   "Climate",
+   "Conversational AI"
+  ],
+  "cities": [
+   "Bengaluru",
+   "Mumbai",
+   "Delhi"
+  ],
+  "hometown": "New Delhi",
+  "school": "Delhi Public School, R.K. Puram",
+  "outside": "Playing cricket, building side projects for farmers",
+  "goal": "Software engineering roles at AI or fintech startups",
+  "certifications": [],
+  "cvFileName": "Arjun_Mehta_Sample_CV.pdf"
+ },
+ "drafts": [
+  {
+   "personId": "composio:soham-ganatra",
+   "subject": "Fellow IIT Bombay alum interested in Composio",
+   "body": "Hi Soham,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents. Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.\n\nWould you be open to a 15-minute call to hear how Composio thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Soham both studied at IIT Bombay",
+    "You're interested in AI, which is what Composio builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Soham both studied at IIT Bombay",
+     "text": "I noticed we're both from IIT Bombay, and it was good to see a fellow alum building tools for AI agents.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in AI, which is what Composio builds",
+     "text": "Connecting AI agents to hundreds of apps is the kind of AI infrastructure problem I want to work on at the start of my career.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "composio:karan-vaidya",
+   "subject": "Fellow IIT Bombay alum interested in Composio",
+   "body": "Hi Karan,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nAs a fellow IIT Bombay graduate, I wanted to write to you directly about the work Composio is doing with AI agents. An integration layer that lets AI agents use real apps is the kind of AI work I'd most like to learn from.\n\nWould you be open to a 15-minute call to hear how Composio thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Karan both studied at IIT Bombay",
+    "You're interested in AI, which is what Composio builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Karan both studied at IIT Bombay",
+     "text": "As a fellow IIT Bombay graduate, I wanted to write to you directly about the work Composio is doing with AI agents.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in AI, which is what Composio builds",
+     "text": "An integration layer that lets AI agents use real apps is the kind of AI work I'd most like to learn from.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "browserstack:ritesh-arora",
+   "subject": "Fellow IIT Bombay alum interested in BrowserStack",
+   "body": "Hi Ritesh,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum. Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.\n\nWould you be open to a 15-minute call to hear how BrowserStack thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Ritesh both studied at IIT Bombay",
+    "You're interested in Developer tools, which is what BrowserStack builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Ritesh both studied at IIT Bombay",
+     "text": "I noticed we're both from IIT Bombay, so I hoped you'd be open to a note from a fellow alum.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in Developer tools, which is what BrowserStack builds",
+     "text": "Testing web and mobile apps on real browsers and devices is a developer tools problem I'd like to understand from the inside.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "browserstack:nakul-aggarwal",
+   "subject": "Fellow IIT Bombay alum interested in BrowserStack",
+   "body": "Hi Nakul,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nWe both studied at IIT Bombay, which is why I wanted to reach out to you about BrowserStack. I'm interested in developer tools, and a cloud platform for testing on real browsers and devices is exactly the kind I'd like to help build.\n\nWould you be open to a 15-minute call to hear how BrowserStack thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Nakul both studied at IIT Bombay",
+    "You're interested in Developer tools, which is what BrowserStack builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Nakul both studied at IIT Bombay",
+     "text": "We both studied at IIT Bombay, which is why I wanted to reach out to you about BrowserStack.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in Developer tools, which is what BrowserStack builds",
+     "text": "I'm interested in developer tools, and a cloud platform for testing on real browsers and devices is exactly the kind I'd like to help build.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "krutrim:bhavish-aggarwal",
+   "subject": "Fellow IIT Bombay alum interested in Krutrim",
+   "body": "Hi Bhavish,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI saw that you studied at IIT Bombay too, and that's a big part of why I'm writing. An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.\n\nWould you be open to a 15-minute call to hear how Krutrim thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Bhavish both studied at IIT Bombay",
+    "You're interested in AI, which is what Krutrim builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Bhavish both studied at IIT Bombay",
+     "text": "I saw that you studied at IIT Bombay too, and that's a big part of why I'm writing.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in AI, which is what Krutrim builds",
+     "text": "An Indian company building foundation models, AI cloud and chips is the AI work I'd most like to be close to early in my career.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "sarvam-ai:pratyush-kumar",
+   "subject": "Fellow IIT Bombay alum interested in Sarvam AI",
+   "body": "Hi Pratyush,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nAs a fellow IIT Bombay alum, I've been following what Sarvam AI is building and wanted to reach out. Indic-language LLMs and speech models are the part of AI I care about most.\n\nWould you be open to a 15-minute call to hear how Sarvam AI thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You and Pratyush both studied at IIT Bombay",
+    "You're interested in AI, which is what Sarvam AI builds"
+   ],
+   "factSpans": [
+    {
+     "fact": "You and Pratyush both studied at IIT Bombay",
+     "text": "As a fellow IIT Bombay alum, I've been following what Sarvam AI is building and wanted to reach out.",
+     "kind": "school"
+    },
+    {
+     "fact": "You're interested in AI, which is what Sarvam AI builds",
+     "text": "Indic-language LLMs and speech models are the part of AI I care about most.",
+     "kind": "sector"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "razorpay:harshil-mathur",
+   "subject": "Computer Science graduate who worked at Razorpay",
+   "body": "Hi Harshil,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nI've worked at Razorpay myself, and as a fellow IIT alum I wanted to write to you directly. Payments and banking infrastructure for Indian businesses is the fintech work I'd most like to keep doing early in my career.\n\nWould you be open to a 15-minute call to hear how Razorpay thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You've worked at Razorpay, which Harshil co-founded",
+    "Fellow IIT alum: Harshil is from IIT Roorkee, you're from IIT Bombay"
+   ],
+   "factSpans": [
+    {
+     "fact": "You've worked at Razorpay, which Harshil co-founded",
+     "text": "I've worked at Razorpay myself, and as a fellow IIT alum I wanted to write to you directly.",
+     "kind": "alumni"
+    },
+    {
+     "fact": "Fellow IIT alum: Harshil is from IIT Roorkee, you're from IIT Bombay",
+     "text": "I've worked at Razorpay myself, and as a fellow IIT alum I wanted to write to you directly.",
+     "kind": "school_family"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  },
+  {
+   "personId": "razorpay:shashank-kumar",
+   "subject": "Computer Science graduate who worked at Razorpay",
+   "body": "Hi Shashank,\n\nI hope you're doing well. I'm Arjun Mehta, a 2025 Computer Science graduate from IIT Bombay.\n\nHaving worked at Razorpay, and as a fellow IIT alum, I hoped you wouldn't mind a short note from me. Seeing how Razorpay builds payments for Indian businesses up close is why fintech is where I want to start my career.\n\nWould you be open to a 15-minute call to hear how Razorpay thinks about early-career hires? I'd really value your perspective, and I'd love to contribute if there's a fit.\n\nI've attached my CV for reference.\n\nBest,\nArjun",
+   "factsUsed": [
+    "You've worked at Razorpay, which Shashank co-founded",
+    "Fellow IIT alum: Shashank is from IIT Roorkee, you're from IIT Bombay"
+   ],
+   "factSpans": [
+    {
+     "fact": "You've worked at Razorpay, which Shashank co-founded",
+     "text": "Having worked at Razorpay, and as a fellow IIT alum, I hoped you wouldn't mind a short note from me.",
+     "kind": "alumni"
+    },
+    {
+     "fact": "Fellow IIT alum: Shashank is from IIT Roorkee, you're from IIT Bombay",
+     "text": "Having worked at Razorpay, and as a fellow IIT alum, I hoped you wouldn't mind a short note from me.",
+     "kind": "school_family"
+    }
+   ],
+   "generatedBy": "example",
+   "senderName": "Arjun Mehta",
+   "updatedAt": ""
+  }
+ ],
+ "pipeline": [
+  {
+   "personId": "razorpay:harshil-mathur",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 9
+    },
+    {
+     "stage": "Sent",
+     "daysAgo": 8
+    },
+    {
+     "stage": "Replied",
+     "daysAgo": 3,
+     "note": "Asked for a call next week"
+    }
+   ]
+  },
+  {
+   "personId": "composio:soham-ganatra",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 7
+    },
+    {
+     "stage": "Sent",
+     "daysAgo": 6
+    }
+   ]
+  },
+  {
+   "personId": "browserstack:ritesh-arora",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 3
+    },
+    {
+     "stage": "Sent",
+     "daysAgo": 2
+    }
+   ]
+  },
+  {
+   "personId": "composio:karan-vaidya",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 1
+    }
+   ]
+  },
+  {
+   "personId": "browserstack:nakul-aggarwal",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 2
+    }
+   ]
+  },
+  {
+   "personId": "krutrim:bhavish-aggarwal",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 3
+    }
+   ]
+  },
+  {
+   "personId": "sarvam-ai:pratyush-kumar",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 1
+    }
+   ]
+  },
+  {
+   "personId": "razorpay:shashank-kumar",
+   "history": [
+    {
+     "stage": "Drafted",
+     "daysAgo": 2
+    }
+   ]
+  }
+ ]
+}

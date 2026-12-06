@@ -1,6 +1,6 @@
 import { llmJson } from "./llm";
 import { cleanHeadline, sectorPhrase } from "./normalize";
-import type { Draft, MatchReason, Profile, RankedPerson } from "./types";
+import type { Draft, FactSpan, MatchReason, Profile, RankedPerson } from "./types";
 
 /**
  * Email = deterministic template + at most two AI-written sentences (the "connection" line and
@@ -11,7 +11,7 @@ import type { Draft, MatchReason, Profile, RankedPerson } from "./types";
 
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? "";
 
-function templateConnection(r: MatchReason | undefined, them: string, company: string): string {
+export function templateConnection(r: MatchReason | undefined, them: string, company: string): string {
   if (!r) return `I've been following ${company} closely and wanted to reach out directly.`;
   switch (r.kind) {
     case "school": return `I noticed we're both from ${r.label}, so I hoped you wouldn't mind a note from a fellow alum.`;
@@ -35,7 +35,7 @@ export function roleFromHeadline(headline: string): string {
   return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
-function subjectFor(r: MatchReason | undefined, profile: Profile, company: string): string {
+export function subjectFor(r: MatchReason | undefined, profile: Profile, company: string): string {
   const who = roleFromHeadline(profile.headline);
   const whoLower = /^[A-Z][a-z]/.test(who) && !/^[A-Z][a-z]+ [A-Z]/.test(who) ? who.charAt(0).toLowerCase() + who.slice(1) : who;
   if (!r) return `${who} interested in ${company}`;
@@ -49,7 +49,7 @@ function subjectFor(r: MatchReason | undefined, profile: Profile, company: strin
   }
 }
 
-function assemble(profile: Profile, rp: RankedPerson, connection: string, why: string): string {
+export function assemble(profile: Profile, rp: RankedPerson, connection: string, why: string): string {
   const p = rp.person;
   const headline = cleanHeadline(profile.headline);
   const intro = headline ? `I'm ${profile.name}, ${headline}.` : `I'm ${profile.name}.`;
@@ -86,7 +86,7 @@ const BANNED = /!|\[|\{|as an ai|shared fact|relevant candidate|collaboration|al
 type Check = { ok: string } | { rejected: string };
 
 /** Grounding checks for one model-written sentence. Returns the cleaned sentence, or why it was rejected. */
-function validate(sentence: unknown, mustMention: string[], allowedText: string, recipientFirst: string): Check {
+export function validate(sentence: unknown, mustMention: string[], allowedText: string, recipientFirst: string): Check {
   if (typeof sentence !== "string") return { rejected: "missing" };
   const s = sentence.replace(/\s+/g, " ").trim();
   // The email is addressed to the founder, so naming them in the third person is a tell of a bad generation.
@@ -110,19 +110,30 @@ function validate(sentence: unknown, mustMention: string[], allowedText: string,
 
 const devLog = (...a: unknown[]) => { if (process.env.NODE_ENV !== "production") console.log("[compose]", ...a); };
 
-export async function composeDraft(profile: Profile, rp: RankedPerson): Promise<Draft> {
+/**
+ * Links the two flexible sentences to the facts they rest on. The opener is always built on the top
+ * fact; the second sentence is credited with any other fact whose label it mentions.
+ */
+export function spansFor(top: MatchReason[], connection: string, why: string): FactSpan[] {
+  const spans: FactSpan[] = [];
+  const mentions = (s: string, r: MatchReason) => [r.label, sectorPhrase(r.label)].some((l) => s.toLowerCase().includes(l.toLowerCase()));
+  if (top[0]) spans.push({ fact: top[0].detail, text: connection, kind: top[0].kind });
+  for (const r of top.slice(1)) {
+    if (mentions(why, r)) spans.push({ fact: r.detail, text: why, kind: r.kind });
+    else if (mentions(connection, r)) spans.push({ fact: r.detail, text: connection, kind: r.kind });
+  }
+  return spans;
+}
+
+/**
+ * Everything the two flexible sentences are checked against: the facts the model is shown (which are
+ * also the only text proper nouns and numbers may come from) and the labels each sentence must mention.
+ * Shared by composeDraft and scripts/build-demo.ts, so example drafts pass the exact same checks.
+ */
+export function groundingFor(profile: Profile, rp: RankedPerson) {
   const p = rp.person;
   const top = rp.reasons.slice(0, 2);
-  const factsUsed = top.map((r) => r.detail);
-  const tConnection = templateConnection(top[0], p.name, p.startup.name);
   const interest = top.find((r) => r.kind === "sector")?.label ?? profile.interests[0];
-  // When the opener already names the sector, the second sentence talks about the team instead of repeating it.
-  const tWhy = top[0]?.kind === "sector"
-    ? `I'd love to understand the problems your team is working on right now, and where someone starting out could be useful.`
-    : interest
-      ? `What ${p.startup.name} is building in ${sectorPhrase(interest)} is exactly the kind of work I want to do early in my career.`
-      : `What ${p.startup.name} is building is exactly the kind of problem I want to work on early in my career.`;
-
   const facts = {
     sender: { name: profile.name, headline: cleanHeadline(profile.headline), education: profile.education, companies: profile.companies, cities: profile.cities },
     founder: { name: p.name, role: p.role, company: p.startup.name },
@@ -131,11 +142,32 @@ export async function composeDraft(profile: Profile, rp: RankedPerson): Promise<
     sharedFacts: top.map((r) => r.detail.replace(/^You and (\w+) both/, "The founder and I both").replace(/^You've both/, "The founder and I have both").replace(/^You're both/, "The founder and I are both").replace(/^You've worked/, "I've worked").replace(/^You're interested/, "I'm interested").replace(/^Your /, "My ").replace(/^Fellow (\w+) alum: \w+ is from (.+), you're from/, "Fellow $1 alum: the founder is from $2, I'm from")),
     matchingInterest: interest ?? null,
   };
-  const allowedText = JSON.stringify(facts);
+  return {
+    top, interest, facts,
+    allowedText: JSON.stringify(facts),
+    connectionMust: top.map((r) => r.label),
+    whyMust: [p.startup.name, ...p.startup.sectors, ...profile.interests],
+    recipientFirst: firstName(p.name),
+  };
+}
+
+export async function composeDraft(profile: Profile, rp: RankedPerson): Promise<Draft> {
+  const p = rp.person;
+  const g = groundingFor(profile, rp);
+  const { top, interest } = g;
+  const factsUsed = top.map((r) => r.detail);
+  const tConnection = templateConnection(top[0], p.name, p.startup.name);
+  // When the opener already names the sector, the second sentence talks about the team instead of repeating it.
+  const tWhy = top[0]?.kind === "sector"
+    ? `I'd love to understand the problems your team is working on right now, and where someone starting out could be useful.`
+    : interest
+      ? `What ${p.startup.name} is building in ${sectorPhrase(interest)} is exactly the kind of work I want to do early in my career.`
+      : `What ${p.startup.name} is building is exactly the kind of problem I want to work on early in my career.`;
+
+  const { facts, allowedText } = g;
   const out = await llmJson<LlmLines>(SYSTEM, JSON.stringify(facts, null, 1), 40_000);
-  const fn = firstName(p.name);
-  const c = validate(out?.connection, top.map((r) => r.label), allowedText, fn);
-  const w = validate(out?.why, [p.startup.name, ...p.startup.sectors, ...profile.interests], allowedText, fn);
+  const c = validate(out?.connection, g.connectionMust, allowedText, g.recipientFirst);
+  const w = validate(out?.why, g.whyMust, allowedText, g.recipientFirst);
   if (out) {
     if ("rejected" in c) devLog(`${p.name}: connection rejected (${c.rejected}):`, out.connection);
     if ("rejected" in w) devLog(`${p.name}: why rejected (${w.rejected}):`, out.why);
@@ -151,6 +183,7 @@ export async function composeDraft(profile: Profile, rp: RankedPerson): Promise<
     subject: subjectFor(top[0], profile, p.startup.name),
     body: assemble(profile, rp, connection ?? tConnection, why ?? tWhy),
     factsUsed,
+    factSpans: spansFor(top, connection ?? tConnection, why ?? tWhy),
     generatedBy: connection || why ? "llm" : "template",
     senderName: profile.name,
     updatedAt: new Date().toISOString(),

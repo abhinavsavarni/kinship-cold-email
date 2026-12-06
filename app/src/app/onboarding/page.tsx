@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { emptyProfile, useStore } from "@/lib/store";
 import { isSuspiciousName } from "@/lib/normalize";
 import { TagInput } from "@/components/ui";
+import { FindingSequence } from "@/components/FindingSequence";
 import type { Profile } from "@/lib/types";
 import { startups } from "@/lib/clientData";
 
@@ -14,7 +15,8 @@ const FOUNDERS = startups.reduce((n, s) => n + s.founders.length, 0);
 
 export default function Onboarding() {
   const router = useRouter();
-  const { adoptProfile, saveCv, profile: existing, drafts, pipeline } = useStore();
+  const { adoptProfile, loadDemo, saveCv, profile: existing, drafts, pipeline, ranked, demo } = useStore();
+  const [seq, setSeq] = useState<Profile | null>(null);
   const [step, setStep] = useState<Step>(0);
   const [p, setP] = useState<Profile>(existing ?? emptyProfile());
   const [busy, setBusy] = useState(false);
@@ -57,12 +59,31 @@ export default function Onboarding() {
 
   // Drafts and pipeline from a previous CV belong to someone else: ask before mixing them with this one.
   const prevCount = { drafts: Object.keys(drafts).length, people: Object.keys(pipeline).length };
-  const needsChoice = !!existing?.name && !!p.name && existing.name.trim().toLowerCase() !== p.name.trim().toLowerCase() && (prevCount.drafts + prevCount.people) > 0;
+  const needsChoice = !demo && !!existing?.name && !!p.name && existing.name.trim().toLowerCase() !== p.name.trim().toLowerCase() && (prevCount.drafts + prevCount.people) > 0;
   const nameLooksWrong = !!p.name && isSuspiciousName(p.name);
+
+  // The "finding your people" moment plays once per profile; after that, onboarding goes straight to People.
+  const seqKey = (prof: Profile) => `kinship:seq:${prof.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") || "anon"}`;
+  function land(prof: Profile) {
+    let seen = false;
+    try { seen = localStorage.getItem(seqKey(prof)) === "1"; localStorage.setItem(seqKey(prof), "1"); } catch {}
+    if (seen) router.push("/people"); else setSeq(prof);
+  }
 
   function finish(mode: "fresh" | "keep") {
     adoptProfile(p, mode);
-    router.push("/people");
+    land(p);
+  }
+
+  async function seeDemo() {
+    setBusy(true); setErr("");
+    try {
+      const d = (await import("../../../data/demo.json")).default as unknown as Parameters<typeof loadDemo>[0];
+      await loadDemo(d);
+      land(d.profile);
+    } catch (e) {
+      setErr(`Couldn't load the demo: ${(e as Error).message}`);
+    } finally { setBusy(false); }
   }
 
   const facts: [string, string[]][] = [
@@ -70,19 +91,21 @@ export default function Onboarding() {
     ["Certificates", p.certifications ?? []],
   ];
   const hasFacts = p.education.length > 0 || p.companies.length > 0;
+  const dark = step === 0;
 
   return (
-    <div className="min-h-screen">
+    // Step 1 is the app's one bold surface: deep ink (the accent, darkened). Later steps return to paper.
+    <div className={`min-h-screen transition-colors duration-500 ${dark ? "on-dark bg-hero" : "bg-bg"}`}>
       <header className="mx-auto flex h-14 max-w-[1240px] items-center px-4 md:px-8">
-        <span className="font-serif text-[1.45rem] leading-none">Kinship</span>
+        <span className={`font-serif text-[1.45rem] leading-none transition-colors duration-500 ${dark ? "text-white" : ""}`}>Kinship</span>
       </header>
 
       <div className="mx-auto grid max-w-[1240px] gap-12 px-4 pb-20 pt-6 md:px-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:pt-12">
         <section className="max-w-2xl">
           <ol className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Steps">
             {STEPS.map((s, i) => (
-              <li key={s} aria-current={i === step ? "step" : undefined} className={`flex items-baseline gap-2 ${i === step ? "text-ink" : "text-muted"}`}>
-                <span className={`font-serif text-lg ${i === step ? "text-accent" : ""}`}>{i + 1}</span>
+              <li key={s} aria-current={i === step ? "step" : undefined} className={`flex items-baseline gap-2 ${i === step ? (dark ? "text-white" : "text-ink") : dark ? "text-[#9aa6c4]" : "text-muted"}`}>
+                <span className={`font-serif text-lg ${i === step ? (dark ? "text-[#a9b8ff]" : "text-accent") : ""}`}>{i + 1}</span>
                 <span className={i === step ? "font-medium" : ""}>{s}</span>
               </li>
             ))}
@@ -90,44 +113,43 @@ export default function Onboarding() {
 
           {step === 0 && (
             <div>
-              <h1 className="font-serif text-[2.6rem] leading-[1.08] tracking-[-0.01em] md:text-[3.4rem]">Write to founders who went where you went.</h1>
-              <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-muted">
+              <h1 className="font-serif text-[2.6rem] leading-[1.08] tracking-[-0.01em] text-white md:text-[3.4rem]">Write to founders who went where you went.</h1>
+              <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-[#c3cbe0]">
                 Kinship reads your CV, finds the Indian startup founders you share a college, company or sector with, and drafts a short email that only says what&apos;s true for both of you. Your CV is read once and kept only in this browser.
               </p>
-              {!paste ? (
-                <div
-                  onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-                  onDragLeave={() => setDrag(false)}
-                  onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) parse(f); }}
-                  className={`mt-10 rounded-[10px] border border-dashed px-6 py-10 transition-colors ${drag ? "border-accent bg-accent-soft" : "border-[#b9c3ce] bg-panel/60"}`}>
-                  {busy ? (
-                    <div role="status" className="flex items-center gap-2 text-muted"><Loader2 className="animate-spin" size={18} /> Reading your CV. This takes a few seconds.</div>
-                  ) : (
-                    <>
-                      <p className="font-medium">Drop your CV here, or choose a file</p>
-                      <p className="mt-1 text-sm text-muted">PDF, under 5 MB</p>
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        <button className="btn-primary" onClick={() => fileRef.current?.click()}>Choose PDF</button>
-                        <button className="btn-ghost" onClick={useSample}>Try a sample CV</button>
-                        <button className="btn-quiet" onClick={() => setPaste(true)}>Paste text instead</button>
-                      </div>
-                    </>
-                  )}
-                  <input ref={fileRef} type="file" accept="application/pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) parse(f); }} />
-                </div>
-              ) : (
-                <div className="mt-10">
-                  <label className="label" htmlFor="cvtext">Your CV as text</label>
-                  <textarea id="cvtext" className="input h-56 text-sm" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your CV, or the About and Experience sections of your LinkedIn" />
-                  <div className="mt-3 flex gap-2">
-                    <button className="btn-primary" disabled={busy || text.length < 50} onClick={() => parse(undefined, text)}>{busy && <Loader2 className="animate-spin" size={15} />} Continue</button>
-                    <button className="btn-ghost" onClick={() => setPaste(false)}>Upload a PDF instead</button>
-                  </div>
-                </div>
-              )}
-              {err && <p role="alert" className="mt-4 text-sm text-red-700">{err}</p>}
-              <p className="mt-10 border-t border-line pt-4 text-sm text-muted">
-                {startups.length} Indian startups and {FOUNDERS} founders, chosen by hand. Founder backgrounds come from public sources, linked on each profile.
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+                onDragLeave={() => setDrag(false)}
+                onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) parse(f); }}
+                className={`sheet mt-10 rounded-[10px] px-6 py-8 outline-2 outline-offset-4 ${drag ? "outline outline-dashed outline-[#a9b8ff]" : ""}`}>
+                {paste ? (
+                  <>
+                    <label className="label" htmlFor="cvtext">Your CV as text</label>
+                    <textarea id="cvtext" className="input h-56 text-sm" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your CV, or the About and Experience sections of your LinkedIn" />
+                    <div className="mt-3 flex gap-2">
+                      <button className="btn-primary" disabled={busy || text.length < 50} onClick={() => parse(undefined, text)}>{busy && <Loader2 className="animate-spin" size={15} />} Continue</button>
+                      <button className="btn-ghost" onClick={() => setPaste(false)}>Upload a PDF instead</button>
+                    </div>
+                  </>
+                ) : busy ? (
+                  <div role="status" className="flex items-center gap-2 text-muted"><Loader2 className="animate-spin" size={18} /> Reading your CV. This takes a few seconds.</div>
+                ) : (
+                  <>
+                    <p className="font-medium">Drop your CV here, or choose a file</p>
+                    <p className="mt-1 text-sm text-muted">PDF, under 5 MB</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      <button className="btn-primary" onClick={() => fileRef.current?.click()}>Choose PDF</button>
+                      <button className="btn-ghost" onClick={useSample}>Try a sample CV</button>
+                      <button className="btn-ghost" onClick={seeDemo}>See a demo</button>
+                      <button className="btn-quiet" onClick={() => setPaste(true)}>Paste text instead</button>
+                    </div>
+                  </>
+                )}
+                {err && <p role="alert" className="mt-4 text-sm text-red-700">{err}</p>}
+                <input ref={fileRef} type="file" accept="application/pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) parse(f); }} />
+              </div>
+              <p className="mt-10 border-t border-white/15 pt-4 text-sm text-[#c3cbe0]">
+                {startups.length} Indian startups and {FOUNDERS} founders, chosen by hand. Founder backgrounds come from public sources, linked on each profile. &ldquo;See a demo&rdquo; loads a sample profile with example drafts.
               </p>
             </div>
           )}
@@ -225,6 +247,7 @@ export default function Onboarding() {
           </div>
         </aside>
       </div>
+      {seq && <FindingSequence profile={seq} ranked={ranked} onDone={() => router.push("/people")} />}
     </div>
   );
 }

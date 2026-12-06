@@ -21,7 +21,7 @@ Kinship is a working tool, used for an hour at a time, not a landing page. Its s
 |---|---|
 | Proof | Every match says *what* you share in a sentence, with the weight it earned. Every draft lists the facts it was allowed to use. Email guesses state their confidence and why. |
 | Type hierarchy | Newsreader (serif) for page headlines and for the letter itself. Public Sans for the interface. No uppercase tracked labels and no mono labels. |
-| One accent | Ink blue `#23398A` only on the primary action, the selected nav item and links. Match strength is shown with ink weight (dark for school or company, grey for sector or city), not with colour coding. |
+| One accent | Ink blue `#23398A` only on the primary action, the selected nav item and links. Match strength is shown with ink weight (medium for school or company, regular for sector, skill or city). The accent is never used for match types. |
 | One action, one name | Each screen has one primary button. The verbs stay the same through the flow: **Draft emails**, **Send test to me**, **Mark as sent**. |
 | Selective voice | Headlines are sentences that state where you stand: "87 founders share something with you." The default view hides people with no real connection. |
 | Sequence numbering | Only the onboarding steps and pipeline stages are numbered, because they run in order. |
@@ -38,11 +38,21 @@ Kinship is a working tool, used for an hour at a time, not a landing page. Its s
 - Ink blue `#23398A`: the single accent
 - Good `#2F6B4F` and Warn `#9A5B13`: status only
 
+Match types get one muted tint each, a text colour on a soft background. They appear in exactly three places: the match chip on People, the "What you share" row in the person drawer, and the sentence highlight on the letter in Messages. A key above the People table says what they mean.
+
+| Token | Text | Soft | Covers | Contrast (text on soft / on sheet) |
+|---|---|---|---|---|
+| College | `#6B3A6E` | `#F2E6F1` | school, school family | 7.07 / 7.53 |
+| Company | `#2B5E4C` | `#E0EEE7` | company, alumni of a startup | 6.25 / 7.48 |
+| Interest | `#76511A` | `#F4E9D4` | sector, skill, city | 5.89 / 7.09 |
+
+Onboarding step 1 sits on Hero `#14204A`, the ink blue deepened. On it: white headline (15.7:1), body `#C3CBE0` (about 9:1), step labels `#9AA6C4` (6.5:1), and a light focus ring `#A9B8FF` (8.2:1), because the ink-blue ring would be 1.5:1 there. The upload area and the "What Kinship read" sheet stay white, with the normal ink-blue ring. Steps 2 and 3 and the rest of the app stay light.
+
 Radii follow hierarchy: 6px on controls, 10px on panels, 2px on the letter sheet. There is one shadow, on the letter.
 
 ## Things I avoided on purpose
 
 - The SaaS card kit: identical rounded cards with the same grey shadow.
-- Colour-coded chips for each match type.
+- A colour per data field. Only the three match types are tinted, muted, and the key spells them out in words.
 - All-caps eyebrow labels, meta strings joined with middle dots, and "→" appended to links.
 - Copying the reference's dark background, orange pill buttons or Instrument Serif.

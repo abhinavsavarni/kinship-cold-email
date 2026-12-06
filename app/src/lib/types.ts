@@ -67,6 +67,8 @@ export type MatchReason = {
   weight: number;
 };
 
+export type FactSpan = { fact: string; text: string; kind?: MatchReason["kind"] };
+
 export type RankedPerson = { person: Person; score: number; reasons: MatchReason[] };
 
 export type Draft = {
@@ -74,7 +76,9 @@ export type Draft = {
   subject: string;
   body: string;
   factsUsed: string[];
-  generatedBy: "llm" | "template";
+  generatedBy: "llm" | "template" | "example"; // example: hand-written demo drafts, see scripts/build-demo.ts
+  /** Which sentence of the body uses which shared fact (matched by substring; dropped if the text is edited away). */
+  factSpans?: FactSpan[];
   senderName?: string; // who the draft was written as, so a new CV never inherits old drafts
   updatedAt: string;
 };

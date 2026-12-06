@@ -20,10 +20,33 @@ export function PageHeader({ title, sub, children }: { title: React.ReactNode; s
 export const STRONG: MatchReason["kind"][] = ["school", "company", "alumni"];
 export const isStrong = (r: MatchReason) => STRONG.includes(r.kind);
 
+/** The three match types and their tints. Ink blue stays reserved for actions and selection. */
+export type MatchType = "college" | "company" | "interest";
+export const matchType = (k: MatchReason["kind"]): MatchType =>
+  k === "school" || k === "school_family" ? "college" : k === "company" || k === "alumni" ? "company" : "interest";
+export const TINT: Record<MatchType, { chip: string; text: string; mark: string; rule: string; deco: string }> = {
+  college: { chip: "bg-college-soft text-college", text: "text-college", mark: "bg-college-soft", rule: "border-college", deco: "decoration-college" },
+  company: { chip: "bg-company-soft text-company", text: "text-company", mark: "bg-company-soft", rule: "border-company", deco: "decoration-company" },
+  interest: { chip: "bg-interest-soft text-interest", text: "text-interest", mark: "bg-interest-soft", rule: "border-interest", deco: "decoration-interest" },
+};
+export const MATCH_LABEL: Record<MatchType, string> = { college: "College", company: "Company", interest: "Interest" };
+
+/** Plain-words key for the tints. */
+export function MatchKey() {
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+      <span>Colour shows what you share:</span>
+      {(Object.keys(MATCH_LABEL) as MatchType[]).map((t) => (
+        <span key={t} className={`rounded-[4px] px-1.5 py-0.5 ${TINT[t].chip}`}>{MATCH_LABEL[t]}</span>
+      ))}
+    </p>
+  );
+}
+
 export function ReasonChip({ r }: { r: MatchReason }) {
   return (
     <span title={r.detail}
-      className={`inline-flex items-center rounded-[4px] px-1.5 py-0.5 text-xs ${isStrong(r) ? "bg-accent-soft font-medium text-accent" : "bg-wash text-muted"}`}>
+      className={`inline-flex items-center rounded-[4px] px-1.5 py-0.5 text-xs ${TINT[matchType(r.kind)].chip} ${isStrong(r) ? "font-medium" : ""}`}>
       {r.kind === "skill" ? `Fits your ${r.label}` : r.label}
     </span>
   );

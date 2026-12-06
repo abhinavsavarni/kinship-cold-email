@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { PageHeader, ReasonChip, Initials, Empty, isStrong } from "@/components/ui";
+import { PageHeader, ReasonChip, Initials, Empty, MatchKey, isStrong } from "@/components/ui";
 import { PersonDrawer } from "@/components/PersonDrawer";
 import { useDrafter } from "@/lib/useDrafter";
 
@@ -72,6 +72,7 @@ export default function PeoplePage() {
         <button className="btn-quiet ml-auto" onClick={() => setSelected(rows.slice(0, 10).map((r) => r.person.id))}>Select the top 10</button>
       </div>
 
+      <div className="mb-2"><MatchKey /></div>
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[820px] text-sm">
           <thead className="border-b border-line text-left text-xs text-muted">
@@ -89,7 +90,6 @@ export default function PeoplePage() {
               const p = r.person;
               const st = pipeline[p.id]?.stage;
               const lead = r.reasons.find(isStrong) ?? r.reasons[0];
-              const rest = r.reasons.filter((x) => x !== lead);
               const sel = selected.includes(p.id);
               return (
                 <tr key={p.id} onClick={() => setOpen(p.id)} className={`cursor-pointer border-b border-line align-top last:border-0 ${sel ? "bg-accent-soft/50" : "hover:bg-bg/60"}`}>
@@ -102,7 +102,7 @@ export default function PeoplePage() {
                   </td>
                   <td className="px-2 py-4">
                     <div className={lead && isStrong(lead) ? "text-ink" : "text-muted"}>{lead?.detail ?? "Nothing specific"}</div>
-                    {rest.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{rest.slice(0, 3).map((x) => <ReasonChip key={x.kind + x.label} r={x} />)}{rest.length > 3 && <span className="text-xs text-muted">and {rest.length - 3} more</span>}</div>}
+                    {r.reasons.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{r.reasons.slice(0, 4).map((x) => <ReasonChip key={x.kind + x.label} r={x} />)}{r.reasons.length > 4 && <span className="text-xs text-muted">and {r.reasons.length - 4} more</span>}</div>}
                   </td>
                   <td className="px-4 py-4 text-right text-xs">{st ? <span className="chip">{st}</span> : contacted.has(p.startup.id) ? <span className="text-muted">Already writing to {p.startup.name}</span> : <span className="text-muted">Not contacted</span>}</td>
                 </tr>

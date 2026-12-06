@@ -14,6 +14,14 @@ type State = {
   drafts: Record<string, Draft>;
   pipeline: Record<string, PipelineEntry>;
   selected: string[];
+  demo?: boolean; // true while the "See a demo" profile is loaded
+};
+
+/** Shape of data/demo.json (built by scripts/build-demo.ts). Dates are relative so the demo never goes stale. */
+export type DemoData = {
+  profile: Profile;
+  drafts: Draft[];
+  pipeline: { personId: string; history: { stage: Stage; daysAgo: number; note?: string }[] }[];
 };
 
 type Ctx = State & {
@@ -22,6 +30,8 @@ type Ctx = State & {
   /** Save a profile from a new CV. "fresh" clears drafts, pipeline and selection; "keep" keeps the pipeline.
    * Either way, drafts written as a different sender are removed. The newly saved CV is kept. */
   adoptProfile: (p: Profile, mode: "fresh" | "keep") => void;
+  /** Replace everything with the demo profile, its example drafts and pipeline. */
+  loadDemo: (d: DemoData) => Promise<void>;
   saveDraft: (d: Draft) => void;
   setStage: (personId: string, stage: Stage, note?: string) => void;
   updateEntry: (personId: string, patch: Partial<PipelineEntry>) => void;
@@ -78,12 +88,33 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const adoptProfile = useCallback((profile: Profile, mode: "fresh" | "keep") => {
     setState((s) => {
-      if (mode === "fresh") return { ...s, profile, drafts: {}, pipeline: {}, selected: [], ranked: [] };
+      // A demo is never mixed with a real CV: a real onboarding always replaces it completely.
+      if (mode === "fresh" || s.demo) return { ...s, profile, drafts: {}, pipeline: {}, selected: [], ranked: [], demo: false };
       const drafts = Object.fromEntries(Object.entries(s.drafts).filter(([, d]) => sameName(draftSender(d), profile.name)));
       // A pipeline card that only existed because of a removed draft goes with it.
       const pipeline = Object.fromEntries(Object.entries(s.pipeline).filter(([id, e]) => drafts[id] || e.stage !== "Drafted"));
-      return { ...s, profile, drafts, pipeline, selected: [] };
+      return { ...s, profile, drafts, pipeline, selected: [], ranked: [] };
     });
+  }, []);
+
+  const loadDemo = useCallback(async (d: DemoData) => {
+    const day = 864e5;
+    const at = (daysAgo: number) => new Date(Date.now() - daysAgo * day).toISOString();
+    const pipeline: Record<string, PipelineEntry> = {};
+    for (const e of d.pipeline) {
+      const last = e.history[e.history.length - 1];
+      const sent = [...e.history].reverse().find((h) => h.stage === "Sent");
+      pipeline[e.personId] = {
+        personId: e.personId,
+        stage: last.stage,
+        followUpOn: sent ? new Date(Date.now() - sent.daysAgo * day + 5 * day).toISOString().slice(0, 10) : undefined,
+        history: e.history.map((h) => ({ stage: h.stage, at: at(h.daysAgo), note: h.note })),
+      };
+    }
+    const drafts = Object.fromEntries(d.drafts.map((x) => [x.personId, { ...x, updatedAt: pipeline[x.personId]?.history[0]?.at ?? at(1) }]));
+    setState({ ...empty, profile: d.profile, drafts, pipeline, demo: true });
+    // The sample CV goes into IndexedDB too, so "attached" in the drafts is true.
+    try { const blob = await (await fetch("/sample-cv.pdf")).blob(); await set("cv", { name: d.profile.cvFileName ?? "sample-cv.pdf", blob }); } catch {}
   }, []);
 
   const setStage = useCallback((personId: string, stage: Stage, note?: string) => {
@@ -140,8 +171,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch { return null; }
   }, []);
 
-  const value = useMemo<Ctx>(() => ({ ...state, ready, setProfile, adoptProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv }),
-    [state, ready, setProfile, adoptProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv]);
+  const value = useMemo<Ctx>(() => ({ ...state, ready, setProfile, adoptProfile, loadDemo, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv }),
+    [state, ready, setProfile, adoptProfile, loadDemo, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv]);
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
 

@@ -1,15 +1,16 @@
 "use client";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Copy, ExternalLink, Loader2, Paperclip, RefreshCw } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2, Paperclip, Pencil, RefreshCw } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useDrafter } from "@/lib/useDrafter";
-import { Empty, PageHeader, confidenceWords } from "@/components/ui";
+import { Empty, PageHeader, TINT, confidenceWords, matchType } from "@/components/ui";
+import type { MatchReason } from "@/lib/types";
 import { useStatus } from "@/components/Shell";
 import { personById } from "@/lib/clientData";
 
 function MessagesInner() {
-  const { drafts, pipeline, profile, saveDraft, setStage, getCv } = useStore();
+  const { drafts, pipeline, profile, ranked, saveDraft, setStage, getCv } = useStore();
   const { draftOne } = useDrafter();
   const status = useStatus();
   const params = useSearchParams();
@@ -18,6 +19,9 @@ function MessagesInner() {
   const [busy, setBusy] = useState<"" | "regen" | "send">("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null); // fact under the pointer or keyboard focus
+  const [pinned, setPinned] = useState<string | null>(null);   // fact chosen by clicking the letter or the margin
 
   const all = useMemo(() => Object.values(drafts).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [drafts]);
   const isSent = (id: string) => ["Sent", "Replied", "Meeting booked", "Closed"].includes(pipeline[id]?.stage ?? "");
@@ -27,7 +31,7 @@ function MessagesInner() {
   const person = activeId ? personById(activeId) : undefined;
   const counts = { drafts: all.filter((x) => !isSent(x.personId)).length, sent: all.filter((x) => isSent(x.personId)).length };
 
-  useEffect(() => { setMsg(null); }, [activeId]);
+  useEffect(() => { setMsg(null); setEditing(false); setHovered(null); setPinned(null); }, [activeId]);
   useEffect(() => { if (activeId && isSent(activeId)) setTab("sent"); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeId]);
 
@@ -37,6 +41,31 @@ function MessagesInner() {
       <Empty title="Pick the founders you want to write to.">Select them on <a className="link" href="/people">People</a> and choose Draft emails. Each draft only uses facts you both share.</Empty>
     </>
   );
+
+  // Letter <-> margin links. A span whose text was edited away simply stops highlighting.
+  const kindOf = (fact: string): MatchReason["kind"] =>
+    d?.factSpans?.find((x) => x.fact === fact)?.kind ?? ranked.find((r) => r.person.id === activeId)?.reasons.find((r) => r.detail === fact)?.kind ?? "sector";
+  const lit = hovered ?? pinned;
+  const segments: { text: string; facts: string[]; id?: string }[] = [];
+  if (d) {
+    const ranges = new Map<string, { start: number; facts: string[] }>();
+    for (const sp of d.factSpans ?? []) {
+      const start = sp.text ? d.body.indexOf(sp.text) : -1;
+      if (start < 0) continue;
+      const r = ranges.get(sp.text) ?? { start, facts: [] };
+      r.facts.push(sp.fact);
+      ranges.set(sp.text, r);
+    }
+    let pos = 0;
+    [...ranges.entries()].sort((a, b) => a[1].start - b[1].start).forEach(([text, r], i) => {
+      if (r.start < pos) return; // overlapping span: keep the first
+      if (r.start > pos) segments.push({ text: d.body.slice(pos, r.start), facts: [] });
+      segments.push({ text, facts: r.facts, id: `use-${i}` });
+      pos = r.start + text.length;
+    });
+    segments.push({ text: d.body.slice(pos), facts: [] });
+  }
+  const spanIdFor = (fact: string) => segments.find((x) => x.facts.includes(fact))?.id;
 
   const edit = (patch: Partial<typeof d>) => d && saveDraft({ ...d, ...patch, updatedAt: new Date().toISOString() });
   const to = person?.email?.best.email ?? "";
@@ -112,8 +141,33 @@ function MessagesInner() {
                   <dt className="text-muted"><label htmlFor="subject">Subject</label></dt>
                   <dd><input id="subject" className="w-full bg-transparent py-0.5 font-medium text-ink outline-none focus:underline focus:decoration-accent/40 focus:underline-offset-4" value={d.subject} onChange={(e) => edit({ subject: e.target.value })} /></dd>
                 </dl>
-                <textarea aria-label="Email body" value={d.body} onChange={(e) => edit({ body: e.target.value })}
-                  className="mt-5 min-h-[22rem] w-full resize-none bg-transparent font-serif text-[1.08rem] leading-[1.7] text-ink outline-none [field-sizing:content]" />
+                <div className="mt-3 flex justify-end">
+                  <button type="button" className="btn-quiet py-1 text-xs" aria-pressed={editing} onClick={() => setEditing((e) => !e)}>
+                    {editing ? <><Check size={13} /> Done editing</> : <><Pencil size={13} /> Edit</>}
+                  </button>
+                </div>
+                {editing ? (
+                  <textarea aria-label="Email body" autoFocus value={d.body} onChange={(e) => edit({ body: e.target.value })}
+                    className="mt-1 min-h-[22rem] w-full resize-none bg-transparent font-serif text-[1.08rem] leading-[1.7] text-ink outline-none [field-sizing:content]" />
+                ) : (
+                  <div aria-label="Email body" className="mt-1 min-h-[22rem] whitespace-pre-wrap font-serif text-[1.08rem] leading-[1.7] text-ink">
+                    {segments.map((seg, i) => {
+                      if (!seg.id) return <span key={i}>{seg.text}</span>;
+                      const on = !!lit && seg.facts.includes(lit);
+                      const t = TINT[matchType(kindOf(on && lit ? lit : seg.facts[0]))];
+                      const pin = () => setPinned((p) => (p && seg.facts.includes(p) ? null : seg.facts[0]));
+                      // A span, not a <button>: buttons lay out as inline-blocks and would break the paragraph.
+                      return (
+                        <span key={i} id={seg.id} role="button" tabIndex={0} aria-pressed={on}
+                          aria-label={`${seg.text} (uses: ${seg.facts.join("; ")})`}
+                          onClick={pin} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pin(); } }}
+                          className={`cursor-pointer rounded-[2px] text-left [box-decoration-break:clone] transition-colors duration-150 ${on ? t.mark : `underline decoration-dotted decoration-1 underline-offset-[5px] ${t.deco}`}`}>
+                          {seg.text}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
                 {profile?.cvFileName && (
                   <div className="mt-4 flex items-center gap-1.5 border-t border-line pt-3 text-xs text-muted">
                     <Paperclip size={13} aria-hidden />
@@ -140,15 +194,34 @@ function MessagesInner() {
               <section>
                 <h2 className="mb-2 font-serif text-[1.1rem]">What this email rests on</h2>
                 {d.factsUsed.length ? (
-                  <ul className="space-y-2 border-l-2 border-accent/40 pl-3 leading-snug">
-                    {d.factsUsed.map((f) => <li key={f}>{f}</li>)}
-                  </ul>
+                  <>
+                    <ul className="space-y-1.5 leading-snug">
+                      {d.factsUsed.map((f) => {
+                        const t = TINT[matchType(kindOf(f))];
+                        const used = !editing && spanIdFor(f);
+                        return (
+                          <li key={f}>
+                            <button type="button" aria-describedby={used || undefined} aria-pressed={pinned === f}
+                              onMouseEnter={() => setHovered(f)} onMouseLeave={() => setHovered(null)}
+                              onFocus={() => setHovered(f)} onBlur={() => setHovered(null)}
+                              onClick={() => setPinned((p) => (p === f ? null : f))}
+                              className={`block w-full rounded-r-[3px] border-l-2 py-1 pl-3 pr-1 text-left transition-colors duration-150 ${t.rule} ${lit === f ? t.mark : ""}`}>
+                              {f}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="mt-2 text-xs text-muted">Point at a fact, or select it, to see the sentence that uses it.</p>
+                  </>
                 ) : <p className="text-muted">Nothing shared, so it only talks about {person.startup.name}&apos;s work.</p>}
                 {d.generatedBy === "llm" && <p className="mt-3 text-xs leading-relaxed text-muted">If the model mentions a name, number or claim outside these facts, that sentence is swapped for a template one before you see it.</p>}
               </section>
               <section>
                 <h2 className="mb-2 font-serif text-[1.1rem]">How it was written</h2>
-                <p className="leading-snug text-muted">{d.generatedBy === "llm" ? `A fixed template, with two sentences by ${status?.llm ?? "a local model"} on this machine.` : "A fixed template, filled with the facts above."}</p>
+                <p className="leading-snug text-muted">{d.generatedBy === "example"
+                  ? "An example draft, written to show the format. Your own drafts come from the template, or from a local model if one is running."
+                  : d.generatedBy === "llm" ? `A fixed template, with two sentences by ${status?.llm ?? "a local model"} on this machine.` : "A fixed template, filled with the facts above."}</p>
               </section>
               <section>
                 <h2 className="mb-2 font-serif text-[1.1rem]">The address</h2>

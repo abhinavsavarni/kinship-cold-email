@@ -98,6 +98,7 @@ Facts are canonicalised before comparison: "Indian Institute of Technology, Bomb
 
 - **Coding:** Claude Code (Anthropic's agentic coding tool) as a pair programmer, for scaffolding, components and refactors, with me directing the product decisions, data curation and testing. I can walk through every line.
 - **Runtime model:** **Qwen2.5-3B-Instruct** (Apache-2.0) through **Ollama**, running locally on an 8 GB MacBook. It uses JSON mode, takes about 2–4 s per draft, and needs no API keys and no per-token cost. It is swappable through `OLLAMA_MODEL` (for example `llama3.2:3b`, or `qwen2.5:7b` on a bigger machine).
+- **Demo drafts:** the eight drafts behind *See a demo* are examples whose two flexible sentences I wrote with Claude to show the format; they pass the same grounding checks (`validate()`) as live output and are labelled as examples in the app, while live drafts come from the template or a local model.
 - **Free and open-source libraries:** Next.js 15 / React 19, Tailwind CSS 4, `unpdf` (pdf.js) for CV parsing, `nodemailer` for SMTP, `idb-keyval` for storing the CV in the browser, `lucide-react` icons, and Node's built-in `dns`/`net` for email verification.
 - **Free services:** Gmail SMTP with an app password for test sends, and DNS for MX checks.
 
