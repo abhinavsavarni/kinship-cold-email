@@ -20,7 +20,10 @@ export default function Dashboard() {
   const today = new Date().toISOString().slice(0, 10);
   const due = entries.filter((e) => e.stage === "Sent" && e.followUpOn && e.followUpOn <= today);
   const activity = entries.flatMap((e) => e.history.map((h) => ({ ...h, personId: e.personId }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
-  const next = matches.filter((r) => !pipeline[r.person.id]).slice(0, 6);
+  // One founder per company: skip co-founders of startups you've already drafted to or emailed.
+  const contactedStartups = new Set(entries.filter((e) => e.stage !== "To contact").map((e) => e.personId.split(":")[0]));
+  const next = matches.filter((r, i, a) => !pipeline[r.person.id] && !contactedStartups.has(r.person.startup.id)
+    && a.findIndex((x) => x.person.startup.id === r.person.startup.id && !pipeline[x.person.id]) === i).slice(0, 6);
   const replyRate = sent ? Math.round((reached(["Replied"]) / sent) * 100) : null;
   const first = profile?.name.split(" ")[0] ?? "";
 

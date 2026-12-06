@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { emptyProfile, useStore } from "@/lib/store";
+import { isSuspiciousName } from "@/lib/normalize";
 import { TagInput } from "@/components/ui";
 import type { Profile } from "@/lib/types";
 import { startups } from "@/lib/clientData";
@@ -13,7 +14,7 @@ const FOUNDERS = startups.reduce((n, s) => n + s.founders.length, 0);
 
 export default function Onboarding() {
   const router = useRouter();
-  const { setProfile, saveCv, profile: existing } = useStore();
+  const { adoptProfile, saveCv, profile: existing, drafts, pipeline } = useStore();
   const [step, setStep] = useState<Step>(0);
   const [p, setP] = useState<Profile>(existing ?? emptyProfile());
   const [busy, setBusy] = useState(false);
@@ -36,7 +37,11 @@ export default function Onboarding() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? "Couldn't read the CV");
       if (file) await saveCv(file, file.name);
-      setP((x) => ({ ...x, ...j.facts, cvFileName: file?.name }));
+      // A different person's CV starts from a blank profile, so old answers don't leak into the new one.
+      setP((x) => {
+        const base = existing && x.name && j.facts.name && x.name.toLowerCase() === String(j.facts.name).toLowerCase() ? x : emptyProfile();
+        return { ...base, ...j.facts, cvFileName: file?.name };
+      });
       setUsedLlm(j.usedLlm);
       setStep(1);
     } catch (e) {
@@ -50,13 +55,19 @@ export default function Onboarding() {
     setP((x) => ({ ...x, hometown: x.hometown || "New Delhi", school: x.school || "Delhi Public School, R.K. Puram", outside: x.outside || "Playing cricket, building side projects for farmers", goal: x.goal || "Software engineering roles at AI or fintech startups" }));
   }
 
-  async function finish() {
-    await setProfile(p);
+  // Drafts and pipeline from a previous CV belong to someone else: ask before mixing them with this one.
+  const prevCount = { drafts: Object.keys(drafts).length, people: Object.keys(pipeline).length };
+  const needsChoice = !!existing?.name && !!p.name && existing.name.trim().toLowerCase() !== p.name.trim().toLowerCase() && (prevCount.drafts + prevCount.people) > 0;
+  const nameLooksWrong = !!p.name && isSuspiciousName(p.name);
+
+  function finish(mode: "fresh" | "keep") {
+    adoptProfile(p, mode);
     router.push("/people");
   }
 
   const facts: [string, string[]][] = [
     ["Studied at", p.education], ["Worked at", p.companies], ["Skills", p.skills], ["Cares about", p.interests], ["Cities", p.cities],
+    ["Certificates", p.certifications ?? []],
   ];
   const hasFacts = p.education.length > 0 || p.companies.length > 0;
 
@@ -128,13 +139,13 @@ export default function Onboarding() {
                 <p className="mt-3 text-muted">These often make the best openers. Skip any you like.</p>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
-                <div><label className="label" htmlFor="home">Where did you grow up?</label><input id="home" className="input" value={p.hometown} onChange={(e) => up({ hometown: e.target.value })} placeholder="Jaipur" /></div>
-                <div><label className="label" htmlFor="school">High school</label><input id="school" className="input" value={p.school} onChange={(e) => up({ school: e.target.value })} placeholder="DPS R.K. Puram" /></div>
+                <div><label className="label" htmlFor="home">Where did you grow up?</label><input id="home" className="input" value={p.hometown} onChange={(e) => up({ hometown: e.target.value })} placeholder="e.g. Jaipur" /></div>
+                <div><label className="label" htmlFor="school">High school</label><input id="school" className="input" value={p.school} onChange={(e) => up({ school: e.target.value })} placeholder="e.g. DPS R.K. Puram" /></div>
               </div>
               <div><label className="label" htmlFor="out">What do you spend real time on outside school or work?</label>
-                <textarea id="out" className="input h-20" value={p.outside} onChange={(e) => up({ outside: e.target.value })} placeholder="Quizzing, running a college fest, open source, cricket" /></div>
+                <textarea id="out" className="input h-20" value={p.outside} onChange={(e) => up({ outside: e.target.value })} placeholder="e.g. quizzing, running a college fest, open source, cricket" /></div>
               <div><label className="label" htmlFor="goal">What are you looking for?</label>
-                <textarea id="goal" className="input h-20" value={p.goal} onChange={(e) => up({ goal: e.target.value })} placeholder="Backend engineering roles at early-stage fintech or AI startups in Bengaluru" /></div>
+                <textarea id="goal" className="input h-20" value={p.goal} onChange={(e) => up({ goal: e.target.value })} placeholder="e.g. backend engineering roles at early-stage fintech or AI startups" /></div>
               <div className="flex gap-2">
                 <button className="btn-primary" onClick={() => setStep(2)}>Continue</button>
                 <button className="btn-ghost" onClick={() => setStep(0)}>Back</button>
@@ -149,21 +160,38 @@ export default function Onboarding() {
                 <p className="mt-3 text-muted">Emails use nothing beyond this page, so fix anything wrong and add what was missed.</p>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
-                <div><label className="label" htmlFor="name">Name</label><input id="name" className="input" value={p.name} onChange={(e) => up({ name: e.target.value })} /></div>
+                <div><label className="label" htmlFor="name">Name</label><input id="name" className="input" aria-describedby={nameLooksWrong ? "name-warn" : undefined} value={p.name} onChange={(e) => up({ name: e.target.value })} />
+                  {nameLooksWrong && <p id="name-warn" className="mt-1 text-xs text-warn">This looks like a company or a heading, not your name. Every email is signed with it, so please check.</p>}</div>
                 <div><label className="label" htmlFor="email">Your email</label><input id="email" className="input" value={p.email} onChange={(e) => up({ email: e.target.value })} /></div>
               </div>
               <div><label className="label" htmlFor="headline">How you introduce yourself</label>
-                <input id="headline" className="input" value={p.headline} onChange={(e) => up({ headline: e.target.value })} placeholder="a final-year CS student at IIT Bombay" />
+                <input id="headline" className="input" value={p.headline} onChange={(e) => up({ headline: e.target.value })} placeholder="e.g. a final-year Computer Science student at your college" />
                 <p className="hint">Completes the sentence &ldquo;I&apos;m {p.name || "your name"}, …&rdquo;</p></div>
-              <div><label className="label" htmlFor="edu">Colleges</label><TagInput id="edu" value={p.education} onChange={(v) => up({ education: v })} placeholder="IIT Bombay" /></div>
-              <div><label className="label" htmlFor="co">Companies, including internships</label><TagInput id="co" value={p.companies} onChange={(v) => up({ companies: v })} placeholder="Razorpay" /></div>
+              <div><label className="label" htmlFor="edu">Colleges</label><TagInput id="edu" value={p.education} onChange={(v) => up({ education: v })} placeholder="Your college" />
+                {!p.education.length && <p className="mt-1 text-xs text-warn">We couldn&apos;t find your college. Add it so we can match you with alumni.</p>}</div>
+              <div><label className="label" htmlFor="co">Companies, including internships</label><TagInput id="co" value={p.companies} onChange={(v) => up({ companies: v })} placeholder="Company name" /></div>
               <div><label className="label" htmlFor="sk">Skills</label><TagInput id="sk" value={p.skills} onChange={(v) => up({ skills: v })} /></div>
-              <div><label className="label" htmlFor="in">Sectors you care about</label><TagInput id="in" value={p.interests} onChange={(v) => up({ interests: v })} placeholder="AI, Fintech, Space tech" /></div>
-              <div><label className="label" htmlFor="ci">Cities</label><TagInput id="ci" value={p.cities} onChange={(v) => up({ cities: v })} placeholder="Bengaluru" /></div>
-              <div className="flex gap-2 pt-2">
-                <button className="btn-primary" disabled={!p.name} onClick={finish}>Find my founders</button>
-                <button className="btn-ghost" onClick={() => setStep(1)}>Back</button>
-              </div>
+              <div><label className="label" htmlFor="in">Sectors you care about</label><TagInput id="in" value={p.interests} onChange={(v) => up({ interests: v })} placeholder="A sector you'd like to work in" /></div>
+              <div><label className="label" htmlFor="ci">Cities</label><TagInput id="ci" value={p.cities} onChange={(v) => up({ cities: v })} placeholder="Your city" /></div>
+              {needsChoice ? (
+                <div className="rounded-[10px] border border-line bg-panel p-5" role="group" aria-labelledby="fresh-title">
+                  <p id="fresh-title" className="font-medium">Start fresh for {p.name}?</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    This browser still has {prevCount.drafts} draft{prevCount.drafts === 1 ? "" : "s"} and {prevCount.people} {prevCount.people === 1 ? "person" : "people"} in the pipeline from a previous CV, saved as {existing!.name}.
+                    Starting fresh clears them and keeps the CV you just uploaded. Drafts written under another name are removed either way.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button className="btn-primary" disabled={!p.name} onClick={() => finish("fresh")}>Start fresh</button>
+                    <button className="btn-ghost" disabled={!p.name} onClick={() => finish("keep")}>Keep the pipeline</button>
+                    <button className="btn-quiet" onClick={() => setStep(1)}>Back</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex gap-2 pt-2">
+                  <button className="btn-primary" disabled={!p.name} onClick={() => finish("keep")}>Find my founders</button>
+                  <button className="btn-ghost" onClick={() => setStep(1)}>Back</button>
+                </div>
+              )}
             </div>
           )}
         </section>

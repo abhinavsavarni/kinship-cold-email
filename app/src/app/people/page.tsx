@@ -30,6 +30,8 @@ export default function PeoplePage() {
     .filter((r) => !city || r.person.startup.city === city)
     .filter((r) => !q || `${r.person.name} ${r.person.startup.name} ${r.person.startup.sectors.join(" ")}`.toLowerCase().includes(q.toLowerCase()));
 
+  // Startups where you've already drafted or sent to someone: their co-founders are flagged, not suggested again.
+  const contacted = new Map(Object.values(pipeline).filter((e) => e.stage !== "To contact").map((e) => [e.personId.split(":")[0], e.personId]));
   const toggle = (id: string) => setSelected(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
   const openRp = ranked.find((r) => r.person.id === open);
   const matchCount = ranked.filter((r) => r.score > WEIGHTS_CITY).length;
@@ -46,7 +48,10 @@ export default function PeoplePage() {
   return (
     <div>
       <PageHeader title={`${matchCount} founders share something with you.`}
-        sub={<>{strongCount} of them went to your college or worked where you did, which counts most. A shared sector, skill or city counts less. Founders come from {new Set(ranked.map((r) => r.person.startup.id)).size} Indian startups, and every fact is sourced.</>}>
+        sub={<>{strongCount
+          ? `${strongCount} of them went to your college or worked where you did, which counts most. A shared sector, skill or city counts less.`
+          : "None went to your college or worked where you did, so these are ranked by the sectors and skills you share."}{" "}
+          Founders come from {new Set(ranked.map((r) => r.person.startup.id)).size} Indian startups, and every fact is sourced.</>}>
         <button className="btn-primary" disabled={!selected.length || !!progress} onClick={() => generate(selected)}>
           {progress ? <><Loader2 size={15} className="animate-spin" /> Drafting {progress.done} of {progress.total}</> : <>Draft emails{selected.length ? ` (${selected.length})` : ""}</>}
         </button>
@@ -99,7 +104,7 @@ export default function PeoplePage() {
                     <div className={lead && isStrong(lead) ? "text-ink" : "text-muted"}>{lead?.detail ?? "Nothing specific"}</div>
                     {rest.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{rest.slice(0, 3).map((x) => <ReasonChip key={x.kind + x.label} r={x} />)}{rest.length > 3 && <span className="text-xs text-muted">and {rest.length - 3} more</span>}</div>}
                   </td>
-                  <td className="px-4 py-4 text-right text-xs">{st ? <span className="chip">{st}</span> : <span className="text-muted">Not contacted</span>}</td>
+                  <td className="px-4 py-4 text-right text-xs">{st ? <span className="chip">{st}</span> : contacted.has(p.startup.id) ? <span className="text-muted">Already writing to {p.startup.name}</span> : <span className="text-muted">Not contacted</span>}</td>
                 </tr>
               );
             })}

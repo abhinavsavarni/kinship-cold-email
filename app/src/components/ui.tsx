@@ -24,7 +24,7 @@ export function ReasonChip({ r }: { r: MatchReason }) {
   return (
     <span title={r.detail}
       className={`inline-flex items-center rounded-[4px] px-1.5 py-0.5 text-xs ${isStrong(r) ? "bg-accent-soft font-medium text-accent" : "bg-wash text-muted"}`}>
-      {r.label}
+      {r.kind === "skill" ? `Fits your ${r.label}` : r.label}
     </span>
   );
 }

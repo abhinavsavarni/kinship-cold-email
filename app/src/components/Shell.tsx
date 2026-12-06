@@ -56,7 +56,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
-          <div className="ml-auto hidden items-center gap-4 text-xs text-muted lg:flex">
+          <div className="ml-auto hidden items-center gap-4 text-xs text-muted min-[1400px]:flex">
             <span title="Drafts are written on this computer. Nothing is sent to an AI service.">
               {status?.llm ? <>Writing with <span className="text-ink">{status.llm}</span> on this machine</> : "Writing from templates"}
             </span>

@@ -56,6 +56,7 @@ export type Profile = {
   school: string;
   outside: string; // what they spend real time on outside work
   goal: string; // what they are looking for
+  certifications?: string[]; // courses and certificates; never treated as employers
   cvFileName?: string;
 };
 
@@ -74,6 +75,7 @@ export type Draft = {
   body: string;
   factsUsed: string[];
   generatedBy: "llm" | "template";
+  senderName?: string; // who the draft was written as, so a new CV never inherits old drafts
   updatedAt: string;
 };
 

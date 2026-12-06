@@ -45,7 +45,8 @@ const OTHER_SCHOOLS: Record<string, RegExp> = {
 
 export function canonicalSchools(text: string): string[] {
   const found = new Set<string>();
-  const t = text.replace(/\s+/g, " ");
+  // "Indian Institute of Technology (IIT) Bombay" -> "Indian Institute of Technology Bombay"
+  const t = text.replace(/\((IIT|IIM|IIIT|NIT)\)/gi, " ").replace(/\s+/g, " ");
   for (const c of IIT_CAMPUSES) {
     const re = new RegExp(`(indian institute of technology[ ,(-]*(\\(\\s*)?${c}|\\biit[ ,-]*(\\(\\s*)?${c})`, "i");
     if (re.test(t)) found.add(c === "Dhanbad" ? "IIT (ISM) Dhanbad" : `IIT ${c}`);
@@ -88,28 +89,50 @@ export const SKILL_WORDS = [
   "Embedded", "VLSI", "CAD", "MATLAB", "Robotics", "Supply Chain",
 ];
 
-/** Sector vocabulary: canonical sector -> keywords that signal interest in it. */
+/**
+ * Sector vocabulary: canonical sector -> keywords that signal interest in it.
+ * Only strong, specific phrases: generic words like "data", "learning" or "health" fire on
+ * "machine learning", an Education heading or a stray project noun, so they're left out.
+ */
 export const SECTOR_KEYWORDS: Record<string, string[]> = {
-  "AI": ["ai", "artificial intelligence", "machine learning", "ml", "llm", "genai", "deep learning", "nlp", "agents"],
-  "Fintech": ["fintech", "payments", "banking", "upi", "lending", "finance", "trading", "investing", "insurance"],
-  "Developer tools": ["developer tools", "devtools", "apis", "open source", "infrastructure", "infra"],
-  "B2B SaaS": ["saas", "b2b", "enterprise"],
-  "Data": ["data", "analytics", "data engineering", "databases"],
-  "Quick commerce": ["quick commerce", "q-commerce", "grocery", "delivery"],
-  "E-commerce": ["e-commerce", "ecommerce", "marketplace", "retail"],
-  "Consumer": ["consumer", "b2c", "social", "content"],
-  "Edtech": ["edtech", "education", "learning", "teaching"],
-  "Health": ["health", "healthtech", "fitness", "wellness", "medical"],
-  "EV": ["ev", "electric vehicle", "mobility", "automotive"],
-  "Mobility": ["mobility", "ride-hailing", "transport"],
-  "Space tech": ["space", "aerospace", "satellite", "rocket"],
-  "Deep tech": ["deep tech", "hardware", "robotics", "semiconductor"],
+  "AI": ["ai", "artificial intelligence", "machine learning", "ml", "llm", "llms", "genai", "generative ai", "deep learning", "nlp", "ai agents"],
+  "Fintech": ["fintech", "payments", "banking", "upi", "lending", "trading", "investing", "insurance", "neobank"],
+  "Developer tools": ["developer tools", "devtools", "developer platform", "developer experience", "open source", "open-source"],
+  "B2B SaaS": ["saas", "b2b"],
+  "Data": ["data engineering", "data platform", "data pipeline", "data pipelines", "data infrastructure", "analytics platform", "big data", "data warehouse"],
+  "Quick commerce": ["quick commerce", "q-commerce", "grocery delivery", "10-minute delivery"],
+  "E-commerce": ["e-commerce", "ecommerce", "online marketplace", "d2c"],
+  "Consumer": ["consumer internet", "consumer apps", "b2c"],
+  "Edtech": ["edtech", "ed-tech", "e-learning", "online learning", "test prep"],
+  "Health": ["healthtech", "health-tech", "healthcare", "digital health", "medtech"],
+  "EV": ["electric vehicle", "electric vehicles", "ev charging"],
+  "Mobility": ["mobility", "ride-hailing", "ride hailing"],
+  "Space tech": ["space tech", "spacetech", "aerospace", "satellite", "satellites", "rocket", "launch vehicle"],
+  "Deep tech": ["deep tech", "deeptech", "hardware", "robotics", "semiconductor", "semiconductors"],
   "Climate": ["climate", "sustainability", "clean energy", "agritech", "agriculture"],
   "Manufacturing": ["manufacturing", "supply chain"],
-  "Media": ["media", "audio", "entertainment", "creator"],
-  "HR tech": ["hr", "hiring", "recruiting", "careers"],
-  "Conversational AI": ["chatbot", "conversational", "voice"],
+  "Media": ["media", "audio", "entertainment", "creator economy"],
+  "HR tech": ["hr tech", "hrtech", "recruiting", "payroll"],
+  "Conversational AI": ["chatbot", "chatbots", "conversational ai", "voice assistant", "voice ai"],
 };
+
+/** Computer-science fundamentals: real skills, but neither sectors nor something a founder "shares". */
+export const CS_FUNDAMENTALS = [
+  "data structures", "algorithms", "data structures and algorithms", "dsa", "oop", "oops", "object oriented programming",
+  "object-oriented programming", "system design", "operating systems", "os", "dbms", "computer networks", "networking",
+  "computer architecture", "discrete mathematics", "theory of computation", "compiler design",
+];
+
+/** Generic category phrases that show up as skills ("Backend Development", "Scalable Systems"). */
+export const isGenericSkill = (s: string) => {
+  const n = s.toLowerCase().trim();
+  return CS_FUNDAMENTALS.includes(n) ||
+    /\b(development|systems?|design|architecture|programming|fundamentals|strengths|skills|concepts|principles|methodolog(y|ies)|problem solving|communication|teamwork|leadership)\b/.test(n);
+};
+
+/** "Developer tools" -> "developer tools", "AI" stays "AI", "B2B SaaS" stays as is. For use mid-sentence. */
+export const sectorPhrase = (s: string) =>
+  s.split(" ").map((w) => (/[A-Z].*[A-Z]|\d/.test(w) || /^Indic$/.test(w) ? w : w.toLowerCase())).join(" ");
 
 /** Skills that suggest a fit with a sector (weak signal). */
 export const SKILL_SECTOR: Record<string, string[]> = {
@@ -121,7 +144,52 @@ export const SKILL_SECTOR: Record<string, string[]> = {
   "Manufacturing": ["CAD", "Supply Chain", "Operations"],
 };
 
-export const INDIAN_CITIES = ["Bengaluru", "Bangalore", "Mumbai", "Delhi", "New Delhi", "Gurugram", "Gurgaon", "Noida", "Hyderabad", "Chennai", "Pune", "Kolkata", "Ahmedabad", "Jaipur"];
-export const canonicalCity = (c: string) => ({ Bangalore: "Bengaluru", Gurgaon: "Gurugram", "New Delhi": "Delhi" } as Record<string, string>)[c] ?? c;
+export const INDIAN_CITIES = [
+  "Bengaluru", "Bangalore", "Mumbai", "Bombay", "Delhi", "New Delhi", "Gurugram", "Gurgaon", "Noida", "Greater Noida", "Faridabad",
+  "Ghaziabad", "Hyderabad", "Secunderabad", "Chennai", "Madras", "Pune", "Kolkata", "Calcutta", "Ahmedabad", "Gandhinagar", "Surat",
+  "Vadodara", "Rajkot", "Jaipur", "Jodhpur", "Udaipur", "Chandigarh", "Mohali", "Panchkula", "Ludhiana", "Amritsar", "Jalandhar",
+  "Patiala", "Dehradun", "Shimla", "Jammu", "Srinagar", "Lucknow", "Kanpur", "Noida", "Varanasi", "Prayagraj", "Allahabad", "Agra",
+  "Indore", "Bhopal", "Gwalior", "Jabalpur", "Raipur", "Nagpur", "Nashik", "Aurangabad", "Navi Mumbai", "Thane", "Goa", "Panaji",
+  "Kochi", "Cochin", "Thiruvananthapuram", "Trivandrum", "Kozhikode", "Calicut", "Coimbatore", "Madurai", "Tiruchirappalli", "Trichy",
+  "Mysuru", "Mysore", "Mangaluru", "Mangalore", "Hubli", "Visakhapatnam", "Vizag", "Vijayawada", "Warangal", "Bhubaneswar", "Cuttack",
+  "Patna", "Ranchi", "Jamshedpur", "Guwahati", "Shillong", "Siliguri",
+];
+const CITY_ALIASES: Record<string, string> = {
+  Bangalore: "Bengaluru", Bombay: "Mumbai", Gurgaon: "Gurugram", "New Delhi": "Delhi", Madras: "Chennai", Calcutta: "Kolkata",
+  Cochin: "Kochi", Trivandrum: "Thiruvananthapuram", Calicut: "Kozhikode", Trichy: "Tiruchirappalli", Mysore: "Mysuru",
+  Mangalore: "Mangaluru", Vizag: "Visakhapatnam", Allahabad: "Prayagraj",
+};
+export const canonicalCity = (c: string) => CITY_ALIASES[c] ?? c;
 
 export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** Words that mark a line as a job title rather than a person's name. */
+export const ROLE_WORDS = /\b(intern|internship|engineer|engineering|developer|analyst|manager|associate|lead|founder|co-founder|consultant|designer|scientist|researcher|architect|specialist|executive|officer|head|director|student|graduate|trainee|fellow|sde|programmer|administrator)\b/i;
+/** Words that mark a line as an organisation (or a CV heading) rather than a person's name. */
+const NOT_A_NAME = /\b(labs?|remote|hybrid|pvt|private|ltd|limited|inc|llc|llp|technologies|solutions|university|college|institute|school|corp|corporation|company|services|summary|profile|skills|experience|education|projects|certifications?|achievements|objective|resume|curriculum|vitae)\b/i;
+
+/** True when a "name" is obviously something else: a company, a heading or a job title. */
+export const isSuspiciousName = (name: string) => !name.trim() || /\d|@|\|/.test(name) || NOT_A_NAME.test(name) || ROLE_WORDS.test(name);
+
+export const titleCase = (s: string) =>
+  s.trim().split(/\s+/).map((w) => w.split(/([-'])/).map((p) => (p.length > 1 || /[a-z]/i.test(p) ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : p)).join("")).join(" ");
+
+const article = (s: string) => (/^[aeiou]/i.test(s) && !/^(uni|use|one)/i.test(s) ? "an" : "a");
+
+/** Keep acronyms (AI, SDE) and capitalised brand-like words; lower-case everything else. */
+const lowerWords = (s: string) => s.split(/\s+/).map((w) => (/[A-Z].*[A-Z]|\d/.test(w) ? w : w.toLowerCase())).join(" ");
+
+/**
+ * Turns whatever is in the headline field into something that completes "I'm <name>, …".
+ * A pipe-separated title ("Software Engineer | Backend Developer") becomes "a software engineer".
+ */
+export function cleanHeadline(h: string): string {
+  let s = (h ?? "").replace(/^\s*(I am|I'm)\s+/i, "").trim().replace(/[.\s]+$/, "");
+  if (!s) return "";
+  if (/\|/.test(s)) s = s.split("|")[0].trim();
+  if (!/^(a|an|the)\s/i.test(s)) {
+    const phrase = ROLE_WORDS.test(s) ? lowerWords(s) : s;
+    s = `${article(phrase)} ${phrase}`;
+  }
+  return s;
+}

@@ -4,8 +4,17 @@
     {
       "name": "kinship",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "app", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "kinship-attach",
+      "url": "http://localhost:3000"
     }
   ]
 }

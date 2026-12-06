@@ -19,6 +19,9 @@ type State = {
 type Ctx = State & {
   ready: boolean;
   setProfile: (p: Profile) => Promise<void>;
+  /** Save a profile from a new CV. "fresh" clears drafts, pipeline and selection; "keep" keeps the pipeline.
+   * Either way, drafts written as a different sender are removed. The newly saved CV is kept. */
+  adoptProfile: (p: Profile, mode: "fresh" | "keep") => void;
   saveDraft: (d: Draft) => void;
   setStage: (personId: string, stage: Stage, note?: string) => void;
   updateEntry: (personId: string, patch: Partial<PipelineEntry>) => void;
@@ -31,6 +34,10 @@ type Ctx = State & {
 const KEY = "kinship:v1";
 const empty: State = { profile: null, ranked: [], drafts: {}, pipeline: {}, selected: [] };
 const StoreCtx = createContext<Ctx | null>(null);
+
+/** Who a draft introduces. Older drafts didn't record it, so read it from "I'm <name>," in the body. */
+export const draftSender = (d: Draft) => d.senderName ?? d.body.match(/\bI'm ([^,.\n]+)[,.]/)?.[1]?.trim() ?? "";
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 export const STAGE_ORDER: Stage[] = ["To contact", "Drafted", "Sent", "Replied", "Meeting booked", "Closed"];
 
@@ -67,6 +74,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const setProfile = useCallback(async (profile: Profile) => {
     setState((s) => ({ ...s, profile }));
+  }, []);
+
+  const adoptProfile = useCallback((profile: Profile, mode: "fresh" | "keep") => {
+    setState((s) => {
+      if (mode === "fresh") return { ...s, profile, drafts: {}, pipeline: {}, selected: [], ranked: [] };
+      const drafts = Object.fromEntries(Object.entries(s.drafts).filter(([, d]) => sameName(draftSender(d), profile.name)));
+      // A pipeline card that only existed because of a removed draft goes with it.
+      const pipeline = Object.fromEntries(Object.entries(s.pipeline).filter(([id, e]) => drafts[id] || e.stage !== "Drafted"));
+      return { ...s, profile, drafts, pipeline, selected: [] };
+    });
   }, []);
 
   const setStage = useCallback((personId: string, stage: Stage, note?: string) => {
@@ -123,8 +140,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch { return null; }
   }, []);
 
-  const value = useMemo<Ctx>(() => ({ ...state, ready, setProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv }),
-    [state, ready, setProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv]);
+  const value = useMemo<Ctx>(() => ({ ...state, ready, setProfile, adoptProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv }),
+    [state, ready, setProfile, adoptProfile, saveDraft, setStage, updateEntry, setSelected, reset, saveCv, getCv]);
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
 

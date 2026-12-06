@@ -1,0 +1,43 @@
+Abhinav savarni
+Software Engineer | Backend Developer
++ Chandigarh, India (Available Immediately) |  +91-XXXXXXXXXX| # abhinav@example.com
+ï linkedin.com/in/abhinav-savarni | § github.com/abhinavsavarni
+Summary
+Computer Science graduate (2026) with experience building scalable backend systems, full-stack web applications, and AI-powered
+products. Skilled in Node.js, Express.js, JavaScript, Python, PostgreSQL, MongoDB, and REST APIs, with a strong foundation in Data
+Structures, Algorithms, OOP, System Design, and Operating Systems. Seeking Software Engineer, Backend Engineer, Full-Stack Engineer
+opportunities where I can contribute to building impactful products at scale.
+Skills
+Backend Development: Node.js, Express.js, REST APIs, API Development, Scalable Systems
+Programming: C++, JavaScript, Python, PostgreSQL, MongoDB, MySQL
+Tools & Platforms: Git, Firebase, GitHub
+Core Strengths: OOP, System Design, Operating Systems, Event-Driven Architecture
+Experience
+Air Drawg Labs Remote
+AI Systems Evaluation Intern(Backend engineering/SDE focused Jun 2026 – Present
+• Engineered Terminal-Bench tasks simulating real-world software engineering and backend workflows, requiring agents to implement,
+debug, test, and execute code in Linux environments.
+• Built reproducible containerized task environments, integrating dependencies, setup scripts, execution flows, and automated valida-
+tion to ensure deterministic evaluation of agent behavior..
+• Designed end-to-end system evaluation scenarios covering CLI tooling, application logic, debugging, process management, and failure
+recovery, analyzing agent behavior across complex engineering workflows.
+Projects
+Shopify Data Ingestion System | Node.js | PostgreSQL | Webhooks | OAuth 2.0) 2025
+• Built a scalable multi-tenant backend system using Node.js and Express.js for ingesting Shopify data (customers, orders, products).
+• Optimized backend workflows to handle high-volume real-time webhook events efficiently.
+• Implemented OAuth 2.0 authentication and secure token storage for tenant-level data isolation.
+TaskFlow - Project Management Platform JWT Auth | REST APIs | MongoDB 2025
+• Built 12+ RESTful API endpoints using Node.js and Express with optimized MongoDB queries and indexing.
+• Developed a full-stack Kanban-based system supporting 100+ concurrent users with high availability.
+• Implemented JWT authentication and bcrypt hashing for secure session management.
+MediLens - AI-powered Medical Insights Platform Node.js | OCR | NLP | React 2025
+• Built backend APIs for processing medical prescription images and extracting structured insights.
+• Integrated OCR and NLP pipelines for data extraction and classification.
+• Developed scalable API architecture for handling image processing workflows.
+Education
+Chitkara University Chandigarh, India
+B.E. Computer Science and Engineering Aug 2022 – Aug 2026
+Certifications
+IBM Applied DevOps Engineering – Coursera
+IBM AI Enterprise Workflow – Coursera
+AI Foundations for Everyone Specialization – IBM

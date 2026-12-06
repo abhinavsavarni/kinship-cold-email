@@ -63,9 +63,10 @@ export function scorePerson(profile: Profile, person: Person, interestSectors = 
   const sectorHits = person.startup.sectors.filter((s) => interestSectors.has(s)).slice(0, 2);
   for (const s of sectorHits) reasons.push({ kind: "sector", label: s, detail: `You're interested in ${s}, which is what ${person.startup.name} builds`, weight: WEIGHTS.sector });
 
-  // 4. Skills that fit the domain
+  // 4. Skills that fit the domain. We have no skills data for founders, so this comes only from a
+  // sector -> skill mapping: it's described as a fit with the company, never as something you share.
   const skillFit = person.startup.sectors.flatMap((s) => (SKILL_SECTOR[s] ?? []).filter((k) => profile.skills.some((u) => norm(u) === norm(k))));
-  if (skillFit.length) reasons.push({ kind: "skill", label: skillFit[0], detail: `Your ${[...new Set(skillFit)].slice(0, 2).join(" and ")} experience fits ${person.startup.name}'s work`, weight: WEIGHTS.skill });
+  if (skillFit.length) reasons.push({ kind: "skill", label: skillFit[0], detail: `Your ${[...new Set(skillFit)].slice(0, 2).join(" and ")} work fits ${person.startup.name}`, weight: WEIGHTS.skill });
 
   // 5. City
   const cities = person.startup.city.split("/").map((c) => canonicalCity(c.trim()));
